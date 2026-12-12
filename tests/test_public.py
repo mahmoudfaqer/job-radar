@@ -74,12 +74,15 @@ class GateTest(unittest.TestCase):
         self.assertEqual(fatal, [])
         self.assertEqual(notes, [])
 
-    def test_board_that_just_started_blocking_fails_the_run(self):
-        fatal, _ = publish.evaluate(
+    def test_board_that_just_started_blocking_only_warns(self):
+        # Boards refuse whole networks (a runner IP gets a 403), so a board
+        # going silent is recorded as a warning and the healthy page publishes.
+        fatal, notes = publish.evaluate(
             [self.result("wuzzuf", "blocked"), self.result("tanqeeb", "ok")],
             listings=80, previous={"listings": 90, "sources": {"wuzzuf": "ok"}},
             public=self.public)
-        self.assertTrue(any("blocking now" in reason for reason in fatal))
+        self.assertEqual(fatal, [])
+        self.assertTrue(any("blocked now" in note for note in notes))
 
     def test_board_blocked_last_time_is_only_a_note(self):
         fatal, notes = publish.evaluate(

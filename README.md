@@ -4,7 +4,7 @@ A small Python tool that collects job openings around Suez and Ain Sokhna, score
 
 **Live page:** https://mahmoudfaqer.github.io/job-radar/
 
-The live page rebuilds itself every morning from a scheduled GitHub Action. It is a static file: no server, no database service, no hosting bill. Visitors can search it and narrow it by area and by role.
+The live page rebuilds itself from a scheduled GitHub Action, twice a day. It is a static file: no server, no database service, no hosting bill. Visitors can search it and narrow it by area and by role.
 
 ## What it does
 
@@ -59,7 +59,7 @@ python3 run.py
 
 `.github/workflows/refresh.yml` runs `scripts/publish.py` on a schedule, and by hand from the Actions tab:
 
-- **Schedule:** `20 4 * * *` UTC, which is 06:20 in Cairo. GitHub can start a scheduled run a little late; it never runs early.
+- **Schedule:** `20 4 * * *` and `20 16 * * *` UTC, which are 06:20 and 18:20 in Cairo. Two attempts a day, because a board that refuses the morning sweep usually answers the evening one. GitHub can start a scheduled run late (a delay of an hour or more is normal); it never runs early.
 - The workflow installs the requirements, runs the tests, sweeps the boards, rebuilds `index.html`, and commits it. GitHub Pages then redeploys from `main`.
 
 `scripts/publish.py` will not replace a good page with a bad one. It publishes only when all of these hold:
@@ -68,13 +68,14 @@ python3 run.py
 - the page would have at least `public.min_listings` roles (25 by default);
 - the page would not drop below `public.max_drop_ratio` of the last published count (70% by default).
 
-And it fails the run, loudly, in the log, when:
+A board that is blocked or errors is a **warning**, never a reason to abort: the boards refuse whole networks, and a datacenter IP (a GitHub runner, for example) gets a 403 or a bot check while the same request answers from a home connection. Warnings go into the run log and into `site-state.json`, under `warnings`, and the page publishes from whatever boards did answer.
 
-- a board that answered on the previous run now returns nothing (printed as an error annotation with the board and the HTTP status). A board cut off part-way but still delivering listings is a warning, so a rate limit does not freeze the page;
+It fails the run, loudly, in the log, when:
+
 - no board answered at all;
-- the page would be too thin or would shrink sharply.
+- the page would be too thin (below `public.min_listings`) or would shrink sharply (below `public.max_drop_ratio` of the last published count).
 
-A failed run still records what the boards did in `site-state.json`, so the next run knows which blocks are new, and it leaves `index.html` untouched. Boards that were already blocking on the previous run are reported as warnings, not errors, so a permanently blocked board does not fail every run.
+A failed run still records what the boards did in `site-state.json`, so the next run knows which blocks are new, and it leaves `index.html` untouched.
 
 The database `data/jobs.db` is committed on purpose: it is the memory of everything the radar has seen, so a day with a small sweep still shows a full page, and a role keeps its original "first seen" date. Roles no board has listed for `public.retention_days` (45) are dropped.
 

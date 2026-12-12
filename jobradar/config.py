@@ -22,8 +22,8 @@ DEFAULTS = {
         "lede": ("Openings near you, swept from the job boards and ranked by how "
                  "well they fit. New roles are marked."),
         # The published page ranks neutrally, so it says so in its own words.
-        "public_lede": ("Openings across Suez and Ain Sokhna, swept from the job boards "
-                        "every morning."),
+        "public_lede": ("Openings across Suez and Ain Sokhna, swept from the job "
+                        "boards. Last updated below."),
         # What the boards are asked for: the Wuzzuf listing path, the LinkedIn
         # and Indeed location string, the Arabic keyword for Tanqeeb.
         "slug": "Suez",

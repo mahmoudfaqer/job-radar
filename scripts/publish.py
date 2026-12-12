@@ -9,9 +9,10 @@ It sweeps the boards, merges what it finds into data/jobs.db, renders the
 public page to a temporary file, and only then decides whether the sweep is
 healthy enough to publish:
 
-* a board that answered on the last run and now returns nothing fails the run
-  loudly, so a board dying is never discovered weeks later (a board cut off
-  part-way through, which still delivered listings, is a warning);
+* a board that is blocked or errors is a warning, recorded in site-state.json
+  and in the run log, never a reason to abort: the boards refuse some networks
+  outright (a datacenter IP gets a 403 or a bot check), so one silent board
+  must not stop a page the answering boards can still fill;
 * a sweep that returns too few listings, or a page that would shrink sharply,
   leaves the published page exactly as it was and fails the run.
 
@@ -51,8 +52,9 @@ def evaluate(results, listings, previous, public):
     """Decide whether this sweep may replace the page.
 
     Returns (fatal, notes). Fatal reasons stop the publish and fail the run;
-    notes are boards that were already blocking on the previous run. Kept pure
-    so the tests can drive it without touching the network.
+    notes are boards that did not answer cleanly, kept as warnings because a
+    blocked board is a fact about the network, not a reason to publish nothing.
+    Kept pure so the tests can drive it without touching the network.
     """
     fatal = []
     notes = []
@@ -68,7 +70,7 @@ def evaluate(results, listings, previous, public):
             # the run should not stop, but the log has to say so.
             notes.append("partial sweep from " + line)
         elif previous_sources.get(result.source) == "ok":
-            fatal.append("a board that answered on the last run is blocking now: " + line)
+            notes.append("board that answered on the last run is blocked now: " + line)
         else:
             notes.append(line)
 
@@ -96,11 +98,13 @@ def read_state(path):
         return {}
 
 
-def write_state(path, previous, results, listings, published, reasons=None):
+def write_state(path, previous, results, listings, published, reasons=None, warnings=None):
     state = dict(previous or {})
     state["checked_at"] = datetime.now().isoformat(timespec="seconds")
     if results:
         state["sources"] = {result.source: result.status for result in results}
+    if warnings is not None:
+        state["warnings"] = list(warnings)
     if published:
         state["published_at"] = state["checked_at"]
         state["listings"] = listings
@@ -155,7 +159,7 @@ def main(argv=None):
     public_page.render(conn, temporary, generated_at, cfg)
 
     for note in notes:
-        print("::warning::board already blocking: %s" % note)
+        print("::warning::board did not answer cleanly: %s" % note)
 
     if fatal:
         os.remove(temporary)
@@ -164,11 +168,12 @@ def main(argv=None):
         print()
         print("NOT PUBLISHING. %s is unchanged; the sweep above is why."
               % os.path.basename(args.out))
-        write_state(args.state, previous, results, listings, published=False, reasons=fatal)
+        write_state(args.state, previous, results, listings, published=False,
+                    reasons=fatal, warnings=notes)
         return 1
 
     os.replace(temporary, args.out)
-    write_state(args.state, previous, results, listings, published=True)
+    write_state(args.state, previous, results, listings, published=True, warnings=notes)
     print()
     print("Published %s: %d roles, rebuilt %s." % (args.out, listings, generated_at))
     return 0

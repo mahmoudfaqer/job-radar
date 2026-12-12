@@ -272,7 +272,7 @@ def render(conn, out_path, generated_at, cfg=None):
     for row in jobs:
         out.append(_job_card(row, field_labels))
     if not jobs:
-        out.append('<p class="empty-state">No roles yet. The sweep runs every morning.</p>')
+        out.append('<p class="empty-state">No roles yet. The sweep runs on a schedule; this page shows when it last updated.</p>')
 
     # -- sources ----------------------------------------------------------
     if sources:
@@ -290,7 +290,7 @@ def render(conn, out_path, generated_at, cfg=None):
             )
         out.append("</div>")
 
-    out.append("<footer>Swept every morning by a scheduled build &middot; "
+    out.append("<footer>Swept by a scheduled build &middot; "
                "your field and area stay in this browser</footer>")
     out.append("</main>")
     out.append("<script>%s</script>" % PUBLIC_JS)
