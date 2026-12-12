@@ -1,14 +1,16 @@
 {
-  "checked_at": "2026-12-12T05:49:39",
-  "last_problem": [
-    "a board that answered on the last run is blocking now: tanqeeb reported blocked (egypt.tanqeeb.com answered 403 with a block or bot-check page)"
-  ],
+  "checked_at": "2026-12-12T08:15:45",
   "listings": 97,
-  "published_at": "2026-12-12T03:07:17",
+  "published_at": "2026-12-12T08:15:45",
   "sources": {
     "indeed": "blocked",
     "linkedin": "ok",
     "tanqeeb": "blocked",
     "wuzzuf": "blocked"
-  }
+  },
+  "warnings": [
+    "wuzzuf reported blocked (wuzzuf.net answered 403 with a block or bot-check page)",
+    "tanqeeb reported blocked (egypt.tanqeeb.com answered 403 with a block or bot-check page)",
+    "indeed reported blocked (eg.indeed.com answered 403 with a block or bot-check page (Indeed blocks scripted requests))"
+  ]
 }
