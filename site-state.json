@@ -1,10 +1,13 @@
 {
-  "checked_at": "2026-12-12T00:28:35",
+  "checked_at": "2026-12-12T00:31:15",
+  "last_problem": [
+    "a board that answered on the last run is blocking now: linkedin reported blocked (www.linkedin.com answered 429 with a block or bot-check page)"
+  ],
   "listings": 97,
   "published_at": "2026-12-12T00:28:35",
   "sources": {
     "indeed": "blocked",
-    "linkedin": "ok",
+    "linkedin": "blocked",
     "tanqeeb": "ok",
     "wuzzuf": "blocked"
   }
