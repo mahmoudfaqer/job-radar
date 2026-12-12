@@ -176,6 +176,8 @@ PUBLIC_JS = """
   if (saved && (saved.field || saved.area)) {
     state = { field: saved.field || 'all', area: saved.area || 'all' };
     setup.hidden = true;
+  } else {
+    setup.hidden = false;
   }
   refresh();
 })();

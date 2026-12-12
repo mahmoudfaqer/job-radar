@@ -282,7 +282,7 @@ footer code { background: #e7ebf2; padding: 1px 5px; border-radius: 5px; font-si
 <div class="stat"><b>13</b><span>fields</span></div>
 <div class="stat"><b>97</b><span>new today</span></div>
 </div>
-<p class="updated"><span class="dot"></span>Updated 12 Dec 2026, 02:50</p>
+<p class="updated"><span class="dot"></span>Updated 12 Dec 2026, 02:51</p>
 </header>
 <section class="setup" id="setup" hidden>
 <h2>What do you work in?</h2>
@@ -1018,6 +1018,8 @@ footer code { background: #e7ebf2; padding: 1px 5px; border-radius: 5px; font-si
   if (saved && (saved.field || saved.area)) {
     state = { field: saved.field || 'all', area: saved.area || 'all' };
     setup.hidden = true;
+  } else {
+    setup.hidden = false;
   }
   refresh();
 })();

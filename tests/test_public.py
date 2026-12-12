@@ -203,6 +203,10 @@ class PublicPageTest(unittest.TestCase):
         self.assertIn("localStorage", html)
         self.assertIn('id="who-change"', html)
         self.assertIn("looks at the job title", html)
+        # the panel ships hidden so a reader without JavaScript sees the list,
+        # and the script opens it when the browser has no saved choice
+        self.assertIn('id="setup" hidden', html)
+        self.assertIn("setup.hidden = false", html)
 
     def test_public_page_is_neutral(self):
         html = self.build(dashboard_link=False)
