@@ -223,7 +223,11 @@ class PublicPageTest(unittest.TestCase):
 
     def test_page_says_where_it_looks(self):
         html = self.build(dashboard_link=False)
-        self.assertIn("Suez &amp; Sokhna Job Radar", html)
+        self.assertIn("<h1>Job Radar</h1>", html)
+        self.assertIn("<title>Job Radar</title>", html)
+        # the name no longer names the area, so the page must still say it
+        self.assertIn("Suez governorate", html)
+        self.assertIn("Suez and Ain Sokhna", html)
 
 
 if __name__ == "__main__":

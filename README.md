@@ -1,6 +1,6 @@
 # Job Radar
 
-A small Python tool that collects job openings around Suez and Ain Sokhna, scores each one against a target profile, and renders the result as a static HTML page plus a personal dashboard.
+A small Python tool that collects job openings around Suez and Ain Sokhna, scores each one against a target profile, and renders the result as a static HTML page plus a personal dashboard. The published page is called **Job Radar** and covers Suez governorate, Ain Sokhna and remote roles.
 
 **Live page:** https://mahmoudfaqer.github.io/job-radar/
 

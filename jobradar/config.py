@@ -17,7 +17,7 @@ DEFAULTS = {
     # appear comes from here.
     "region": {
         "label": "Suez & Ain Sokhna",
-        "title": "Suez & Sokhna Job Radar",
+        "title": "Job Radar",
         "eyebrow": "Suez governorate \u00b7 Ain Sokhna \u00b7 remote",
         "lede": ("Openings near you, swept from the job boards and ranked by how "
                  "well they fit. New roles are marked."),
