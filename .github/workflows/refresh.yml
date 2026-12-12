@@ -1,0 +1,59 @@
+name: Refresh the radar
+
+# Once a day, and on demand from the Actions tab.
+on:
+  schedule:
+    # 04:20 UTC = 06:20 in Cairo. Off the hour so it does not queue with
+    # every other scheduled job on GitHub.
+    - cron: "20 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install
+        run: pip install -r requirements.txt
+
+      - name: Tests
+        run: python3 -m unittest discover -s tests
+
+      - name: Sweep, check, rebuild the page
+        id: sweep
+        run: python3 scripts/publish.py --out index.html --state site-state.json
+
+      # Runs even when the sweep was refused, so the run's own record of which
+      # boards answered is kept for the next run.
+      - name: Commit the new page
+        if: always()
+        run: |
+          git config user.name "job-radar"
+          git config user.email "job-radar@users.noreply.github.com"
+          git add index.html site-state.json
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "Refresh the radar ($(date -u '+%Y-%m-%d %H:%M') UTC)"
+          git push
+
+      - name: Fail the run when the sweep was unhealthy
+        if: steps.sweep.outcome != 'success'
+        run: |
+          echo "::error::The sweep was unhealthy, so the published page was left as it was. The reasons are in the log above."
+          exit 1

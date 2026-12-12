@@ -12,7 +12,7 @@ from urllib.parse import quote_plus, urljoin
 
 from ..htmldom import parse
 from ..net import BlockedError
-from .base import Job, SourceResult, clean
+from .base import Job, SourceResult, clean, url_for
 
 NAME = "linkedin"
 LABEL = "LinkedIn (public job search)"
@@ -21,7 +21,8 @@ LABEL = "LinkedIn (public job search)"
 def fetch(cfg, fetcher, verbose=False):
     result = SourceResult(source=NAME)
     template = cfg["url_template"]
-    locations = cfg.get("locations") or [""]
+    region = cfg.get("region") or {}
+    locations = cfg.get("locations") or [region.get("query") or ""]
     keywords_list = cfg.get("keywords") or [""]
     max_pages = int(cfg.get("max_pages", 1))
     seen = set()
@@ -30,7 +31,8 @@ def fetch(cfg, fetcher, verbose=False):
     for keywords in keywords_list:
         for location in locations:
             for page in range(max_pages):
-                url = template.format(
+                url = url_for(
+                    template, region,
                     keywords=quote_plus(keywords),
                     location=quote_plus(location),
                     start=page * 10,

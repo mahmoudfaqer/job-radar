@@ -14,7 +14,7 @@ from urllib.parse import urljoin
 
 from ..htmldom import parse
 from ..net import BlockedError
-from .base import Job, SourceResult, clean, parse_years
+from .base import Job, SourceResult, clean, parse_years, url_for
 
 NAME = "wuzzuf"
 LABEL = "Wuzzuf (Suez governorate)"
@@ -32,7 +32,7 @@ def fetch(cfg, fetcher, verbose=False):
     seen_urls = set()
 
     for page in range(1, int(cfg.get("max_pages", 3)) + 1):
-        url = template.format(page=page)
+        url = url_for(template, cfg.get("region"), page=page)
         try:
             html = fetcher.get(url)
         except BlockedError as exc:

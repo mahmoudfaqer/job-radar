@@ -16,6 +16,7 @@ hiding it, and the rules can be tuned in config.json without touching code.
 class Scorer:
     def __init__(self, config):
         self.locations = [value.lower() for value in config.get("locations", [])]
+        self.region_label = (config.get("region") or {}).get("label", "your area")
         self.allow_remote = bool(config.get("allow_remote", True))
         self.max_years = config.get("max_years_experience")
         self.not_a_fit_titles = [value.lower() for value in config.get("not_a_fit_titles", [])]
@@ -64,7 +65,7 @@ class Scorer:
             row["score"] = int(tier.get("score", 0))
 
         if not self.in_area(job):
-            row["reason"] = "outside Suez / Ain Sokhna and not remote"
+            row["reason"] = "outside %s and not remote" % self.region_label
             return row
 
         senior = self.seniority_problem(job.title)

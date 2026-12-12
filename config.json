@@ -1,16 +1,69 @@
 {
   "_readme": "Everything the radar decides is here. Edit this file, run again, no code changes. See README.md for what each block does.",
-  "locations": [
-    "suez",
-    "suways",
-    "sokhna",
-    "sukhna",
-    "zaafarana",
-    "el sokhna",
-    "السويس",
-    "السخنة",
-    "الزعفرانة"
-  ],
+  "region": {
+    "_comment": "The one block to edit to widen the sweep. See README: Widening the region.",
+    "label": "Suez & Ain Sokhna",
+    "title": "Suez & Sokhna Job Radar",
+    "eyebrow": "Suez governorate · Ain Sokhna · remote",
+    "lede": "Openings near you, swept from the job boards and ranked by how well they fit. New roles are marked.",
+    "slug": "Suez",
+    "query": "Suez, Egypt",
+    "arabic": "السويس",
+    "match": [
+      "suez",
+      "suways",
+      "sokhna",
+      "sukhna",
+      "zaafarana",
+      "el sokhna",
+      "السويس",
+      "السخنة",
+      "الزعفرانة"
+    ],
+    "areas": [
+      {
+        "id": "sokhna",
+        "label": "Ain Sokhna",
+        "match": [
+          "sokhna",
+          "sukhna",
+          "السخنة"
+        ]
+      },
+      {
+        "id": "zaafarana",
+        "label": "Zaafarana",
+        "match": [
+          "zaafarana",
+          "الزعفرانة"
+        ]
+      },
+      {
+        "id": "suez",
+        "label": "Suez",
+        "match": [
+          "suez",
+          "suways",
+          "السويس"
+        ]
+      },
+      {
+        "id": "remote",
+        "label": "Remote",
+        "match": [
+          "remote",
+          "work from home",
+          "عن بعد",
+          "من المنزل"
+        ]
+      },
+      {
+        "id": "elsewhere",
+        "label": "Elsewhere",
+        "match": []
+      }
+    ]
+  },
   "allow_remote": true,
   "max_years_experience": 3,
   "not_a_fit_titles": [
@@ -117,15 +170,12 @@
   "sources": {
     "wuzzuf": {
       "enabled": true,
-      "url_template": "https://wuzzuf.net/a/Jobs-in-Suez?start=1&page={page}",
+      "url_template": "https://wuzzuf.net/a/Jobs-in-{region_slug}?start=1&page={page}",
       "max_pages": 3
     },
     "linkedin": {
       "enabled": true,
-      "url_template": "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords={keywords}&location={location}&start={start}&f_TPR=r2592000",
-      "locations": [
-        "Suez, Egypt"
-      ],
+      "url_template": "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords={keywords}&location={region_query}&start={start}&f_TPR=r2592000",
       "keywords": [
         ""
       ],
@@ -141,12 +191,14 @@
         "data analyst",
         "admin",
         "logistics",
-        "السويس"
+        "translation",
+        "documentation",
+        "{region_arabic}"
       ]
     },
     "indeed": {
       "enabled": true,
-      "url_template": "https://eg.indeed.com/jobs?q={keywords}&l=Suez%2C+Egypt",
+      "url_template": "https://eg.indeed.com/jobs?q={keywords}&l={region_query}",
       "keywords": [
         "IT support"
       ]
@@ -162,5 +214,10 @@
   "dashboard": {
     "income_goal_egp": 20000,
     "note": "His own stated expectation for a full-time role; the money bar measures net against it."
+  },
+  "public": {
+    "min_listings": 25,
+    "max_drop_ratio": 0.7,
+    "retention_days": 45
   }
 }

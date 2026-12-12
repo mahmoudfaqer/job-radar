@@ -11,12 +11,40 @@ import json
 import os
 
 DEFAULTS = {
-    # Where we are willing to work. Matched case-insensitively against the
-    # location string each board prints, in English and Arabic.
-    "locations": [
-        "suez", "suways", "sokhna", "sukhna", "zaafarana", "el sokhna",
-        "السويس", "السخنة", "الزعفرانة",
-    ],
+    # The one block to edit to widen the sweep. Everything the page says about
+    # where it looks, what the boards are asked for, and which filter buttons
+    # appear comes from here.
+    "region": {
+        "label": "Suez & Ain Sokhna",
+        "title": "Suez & Sokhna Job Radar",
+        "eyebrow": "Suez governorate \u00b7 Ain Sokhna \u00b7 remote",
+        "lede": ("Openings near you, swept from the job boards and ranked by how "
+                 "well they fit. New roles are marked."),
+        # What the boards are asked for: the Wuzzuf listing path, the LinkedIn
+        # and Indeed location string, the Arabic keyword for Tanqeeb.
+        "slug": "Suez",
+        "query": "Suez, Egypt",
+        "arabic": "\u0627\u0644\u0633\u0648\u064a\u0633",
+        # What counts as inside the region, matched against the board's own
+        # location text, in English and Arabic.
+        "match": [
+            "suez", "suways", "sokhna", "sukhna", "zaafarana", "el sokhna",
+            "\u0627\u0644\u0633\u0648\u064a\u0633", "\u0627\u0644\u0633\u062e\u0646\u0629", "\u0627\u0644\u0632\u0639\u0641\u0631\u0627\u0646\u0629",
+        ],
+        # The area buttons on the page, most specific first: a listing in
+        # "Ain Sokhna, As Suways" matches Ain Sokhna before it reaches Suez.
+        "areas": [
+            {"id": "sokhna", "label": "Ain Sokhna",
+             "match": ["sokhna", "sukhna", "\u0627\u0644\u0633\u062e\u0646\u0629"]},
+            {"id": "zaafarana", "label": "Zaafarana",
+             "match": ["zaafarana", "\u0627\u0644\u0632\u0639\u0641\u0631\u0627\u0646\u0629"]},
+            {"id": "suez", "label": "Suez",
+             "match": ["suez", "suways", "\u0627\u0644\u0633\u0648\u064a\u0633"]},
+            {"id": "remote", "label": "Remote",
+             "match": ["remote", "work from home", "\u0639\u0646 \u0628\u0639\u062f", "\u0645\u0646 \u0627\u0644\u0645\u0646\u0632\u0644"]},
+            {"id": "elsewhere", "label": "Elsewhere", "match": []},
+        ],
+    },
     # Remote roles are kept even though the location string will not match.
     "allow_remote": True,
     # Titles asking for more experience than this are kept but marked no-fit.
@@ -139,4 +167,29 @@ def load(path="config.json"):
     if path and os.path.exists(path):
         with open(path, encoding="utf-8") as handle:
             user_config = json.load(handle)
-    return _deep_merge(DEFAULTS, user_config)
+    config = _deep_merge(DEFAULTS, user_config)
+    _apply_region(config)
+    return config
+
+
+def _apply_region(config):
+    """Make the region block the single source of truth.
+
+    The scorer reads config["locations"], and each source needs the region's
+    search words in its URL template, so both are filled from here.
+    """
+    region = config["region"]
+    config["locations"] = list(region.get("match", []))
+    fields = region_fields(config)
+    for block in config.get("sources", {}).values():
+        block["region"] = dict(fields)
+
+
+def region_fields(config):
+    """The values a source URL template can use."""
+    region = config.get("region", {})
+    return {
+        "slug": region.get("slug", ""),
+        "query": region.get("query", ""),
+        "arabic": region.get("arabic", ""),
+    }

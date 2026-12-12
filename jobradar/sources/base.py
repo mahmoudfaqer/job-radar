@@ -9,6 +9,7 @@ refusing us should never stop the others.
 import re
 from dataclasses import dataclass, field
 from typing import List, Optional
+from urllib.parse import quote_plus
 
 
 @dataclass
@@ -74,3 +75,19 @@ def parse_years(text):
     if "no experience" in lowered or "entry level" in lowered or "fresh grad" in lowered:
         return 0, 0
     return None, None
+
+
+def url_for(template, region=None, **values):
+    """Fill a source URL template.
+
+    Region words come from the one region block in config.json, so widening
+    the sweep never means editing a source module.
+    """
+    region = region or {}
+    fields = {
+        "region_slug": quote_plus(region.get("slug", "")),
+        "region_query": quote_plus(region.get("query", "")),
+        "region_arabic": region.get("arabic", ""),
+    }
+    fields.update(values)
+    return template.format(**fields)

@@ -1,0 +1,151 @@
+"""The public page: area labels, the publish gate, and what the page ships."""
+
+import os
+import sys
+import tempfile
+import unittest
+
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+if os.path.join(HERE, "scripts") not in sys.path:
+    sys.path.insert(0, os.path.join(HERE, "scripts"))
+
+import publish
+from jobradar import areas, config, render, scoring, store
+from jobradar.sources.base import Job, SourceResult
+
+
+def region():
+    return config.load(os.path.join(HERE, "config.json"))["region"]
+
+
+class AreaTest(unittest.TestCase):
+    def test_ain_sokhna_wins_over_suez(self):
+        # "Ain Sokhna, As Suways" contains both words; the specific area wins.
+        self.assertEqual(areas.classify("Ain Sokhna, As Suways, Egypt", region()), "sokhna")
+
+    def test_plain_suez(self):
+        self.assertEqual(areas.classify("Suez, Egypt", region()), "suez")
+
+    def test_remote(self):
+        self.assertEqual(areas.classify("Remote", region()), "remote")
+
+    def test_outside_the_region(self):
+        self.assertEqual(areas.classify("Ismailia, Egypt", region()), "elsewhere")
+
+    def test_no_location(self):
+        self.assertEqual(areas.classify("", region()), "elsewhere")
+
+
+class RegionConfigTest(unittest.TestCase):
+    def test_region_drives_the_scorer_locations(self):
+        cfg = config.load(os.path.join(HERE, "config.json"))
+        self.assertEqual(cfg["locations"], cfg["region"]["match"])
+        self.assertIn("suez", cfg["locations"])
+
+    def test_every_source_can_see_the_region(self):
+        cfg = config.load(os.path.join(HERE, "config.json"))
+        for name, block in cfg["sources"].items():
+            self.assertEqual(block["region"]["slug"], cfg["region"]["slug"], name)
+
+    def test_wuzzuf_url_uses_the_region(self):
+        cfg = config.load(os.path.join(HERE, "config.json"))
+        url = cfg["sources"]["wuzzuf"]["url_template"].format(
+            region_slug=cfg["region"]["slug"], page=1)
+        self.assertIn("Jobs-in-Suez", url)
+
+
+class GateTest(unittest.TestCase):
+    """What the workflow is allowed to publish."""
+
+    public = {"min_listings": 25, "max_drop_ratio": 0.7}
+
+    def result(self, source, status, count=10):
+        return SourceResult(source=source, status=status,
+                            jobs=[Job(source=source, title="t")] * count,
+                            detail="" if status == "ok" else "HTTP 403")
+
+    def test_healthy_sweep_publishes(self):
+        fatal, notes = publish.evaluate(
+            [self.result("wuzzuf", "ok"), self.result("tanqeeb", "ok")],
+            listings=80, previous={"listings": 90, "sources": {"wuzzuf": "ok"}},
+            public=self.public)
+        self.assertEqual(fatal, [])
+        self.assertEqual(notes, [])
+
+    def test_board_that_just_started_blocking_fails_the_run(self):
+        fatal, _ = publish.evaluate(
+            [self.result("wuzzuf", "blocked"), self.result("tanqeeb", "ok")],
+            listings=80, previous={"listings": 90, "sources": {"wuzzuf": "ok"}},
+            public=self.public)
+        self.assertTrue(any("blocking now" in reason for reason in fatal))
+
+    def test_board_blocked_last_time_is_only_a_note(self):
+        fatal, notes = publish.evaluate(
+            [self.result("indeed", "blocked"), self.result("tanqeeb", "ok")],
+            listings=80, previous={"listings": 90, "sources": {"indeed": "blocked"}},
+            public=self.public)
+        self.assertEqual(fatal, [])
+        self.assertEqual(len(notes), 1)
+
+    def test_no_board_answering_fails(self):
+        fatal, _ = publish.evaluate(
+            [self.result("wuzzuf", "blocked"), self.result("tanqeeb", "blocked")],
+            listings=80, previous={"listings": 90, "sources": {"wuzzuf": "blocked"}},
+            public=self.public)
+        self.assertTrue(any("no board answered" in reason for reason in fatal))
+
+    def test_too_few_listings_fails(self):
+        fatal, _ = publish.evaluate(
+            [self.result("tanqeeb", "ok")],
+            listings=8, previous={"listings": 8}, public=self.public)
+        self.assertTrue(any("below the 25" in reason for reason in fatal))
+
+    def test_shrinking_page_is_refused(self):
+        fatal, _ = publish.evaluate(
+            [self.result("tanqeeb", "ok")],
+            listings=40, previous={"listings": 96, "sources": {"tanqeeb": "ok"}},
+            public=self.public)
+        self.assertTrue(any("shrink" in reason for reason in fatal))
+
+
+class PublicPageTest(unittest.TestCase):
+    def build(self, dashboard_link):
+        cfg = config.load(os.path.join(HERE, "config.json"))
+        tmp = tempfile.mkdtemp()
+        conn = store.connect(os.path.join(tmp, "jobs.db"))
+        scorer = scoring.Scorer(cfg)
+        jobs = [
+            Job(source="wuzzuf", title="IT Support Specialist", company="Delta Cables",
+                location="Ain Sokhna, As Suways, Egypt", url="https://example.test/1"),
+            Job(source="tanqeeb", title="Data Entry Clerk", company="Suez Works",
+                location="Suez, Egypt", url="https://example.test/2"),
+        ]
+        store.save_jobs(conn, scorer.score_all(jobs))
+        out = os.path.join(tmp, "index.html")
+        render.render(conn, out, "12 Dec 2026, 06:20", cfg, dashboard_link=dashboard_link)
+        with open(out, encoding="utf-8") as handle:
+            return handle.read()
+
+    def test_page_has_search_and_both_filters(self):
+        html = self.build(dashboard_link=False)
+        self.assertIn('id="q"', html)
+        self.assertIn('data-group="area"', html)
+        self.assertIn('data-group="role"', html)
+        self.assertIn('data-value="sokhna"', html)
+        self.assertIn('data-area="suez"', html)
+        self.assertIn('data-role=', html)
+
+    def test_public_page_never_links_the_dashboard(self):
+        html = self.build(dashboard_link=False)
+        self.assertNotIn("dashboard.html", html)
+        self.assertIn("dashboard.html", self.build(dashboard_link=True))
+
+    def test_page_says_where_it_looks(self):
+        html = self.build(dashboard_link=False)
+        self.assertIn("Suez &amp; Sokhna Job Radar", html)
+
+
+if __name__ == "__main__":
+    unittest.main()

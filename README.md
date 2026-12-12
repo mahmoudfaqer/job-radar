@@ -2,53 +2,87 @@
 
 A small Python tool that collects job openings around Suez and Ain Sokhna, scores each one against a target profile, and renders the result as a static HTML page plus a personal dashboard.
 
-**Live demo (static snapshot):** https://mahmoudfaqer.github.io/job-radar/
+**Live page:** https://mahmoudfaqer.github.io/job-radar/
 
-The page at that link is one rendered snapshot, published as `index.html` at the root of this repository. The postings in it were collected from public job boards (Wuzzuf, LinkedIn, Tanqeeb, Indeed), scored, and rendered once. Nothing there is live and nothing updates by itself.
+The live page rebuilds itself every morning from a scheduled GitHub Action. It is a static file: no server, no database service, no hosting bill. Visitors can search it and narrow it by area and by role.
 
 ## What it does
 
-1. **Collects** postings for a set of search terms and locations from job boards, and stores each one in a local SQLite database so a posting is never saved twice.
-2. **Scores** each posting against the rules in `config.json`: a role tier (IT and support, data entry and analysis, admin and logistics), keyword matches, years of experience, and freshness.
-3. **Renders** the scored list into one self-contained HTML file: a header with counts, filter chips per tier, and a card per opening with company, location, source and posting age.
+1. **Collects** postings from four job boards, and stores each one in a SQLite database so a posting is never saved twice and a role that is still online tomorrow is not announced again.
+2. **Scores** each posting against the rules in `config.json`: a role tier (IT and support, data entry and analysis, admin and logistics), keyword matches, years of experience, and the region.
+3. **Renders** one self-contained HTML file: a header with counts, a search box, area and role buttons, and a card per opening with company, location, source and posting age.
 
-The rendered page has no external dependencies. The CSS is inline and the only outbound links are the original job ads, so the file opens straight from a phone and works offline.
+The page has no external dependencies. The styles are inline, the filter is a few lines of plain JavaScript, and the only outbound links are the original job ads, so the file opens from a phone and works offline.
 
 ## Layout
 
 ```
-run.py                 entry point: sweep, score, render
-config.json            every rule the radar uses: locations, tiers, keywords, weights
+run.py                 entry point: sweep, score, render (his own copy)
+scripts/publish.py     the scheduled entry point: sweep, check, publish
+config.json            every rule the radar uses, including the region
 jobradar/config.py     loads config.json over built-in defaults
-jobradar/store.py      SQLite storage and de-duplication
+jobradar/store.py      SQLite storage, de-duplication, retention
 jobradar/net.py        polite HTTP: one request at a time, delay, retries
 jobradar/sources/      one module per job board
 jobradar/scoring.py    tier and keyword scoring
-jobradar/render.py     the jobs page
-jobradar/dashboard.py  the personal dashboard page
+jobradar/areas.py      which part of the region a listing is in
+jobradar/render.py     the jobs page, with search and filters
+jobradar/dashboard.py  the personal dashboard page (never published)
 jobradar/inbox.py      reads saved board pages from inbox/
-data/                  the CSVs behind the dashboard
-tests/                 parser and scoring tests, with captured HTML fixtures
+data/                  the job database and the dashboard CSVs
+tests/                 parser, scoring, area and publish-gate tests
 ```
 
 ## Running it
 
 ```bash
+pip install -r requirements.txt
 python3 run.py
 ```
 
-No third-party packages. The script writes `site/index.html` and `site/dashboard.html` and prints a short digest.
+`run.py` sweeps the boards, writes `site/index.html` and `site/dashboard.html`, and prints a short digest. Useful flags: `--no-fetch` rebuilds from what is already stored, `--no-dashboard` skips the personal page, `--config FILE` uses a different rules file, `--verbose` shows every request.
 
-Useful flags:
+## How the live page updates itself
 
-- `--no-fetch` rebuilds the pages from what is already stored, without touching the boards
-- `--config FILE` uses a different rules file
-- `--db FILE` uses a different database
-- `--verbose` shows every request
+`.github/workflows/refresh.yml` runs `scripts/publish.py` on a schedule, and by hand from the Actions tab:
+
+- **Schedule:** `20 4 * * *` UTC, which is 06:20 in Cairo. GitHub can start a scheduled run a little late; it never runs early.
+- The workflow installs the requirements, runs the tests, sweeps the boards, rebuilds `index.html`, and commits it. GitHub Pages then redeploys from `main`.
+
+`scripts/publish.py` will not replace a good page with a bad one. It publishes only when all of these hold:
+
+- at least one board answered;
+- the page would have at least `public.min_listings` roles (25 by default);
+- the page would not drop below `public.max_drop_ratio` of the last published count (70% by default).
+
+And it fails the run, loudly, in the log, when:
+
+- a board that answered on the previous run is blocking now (each block is printed as an error annotation with the board and the HTTP status);
+- no board answered at all;
+- the page would be too thin or would shrink sharply.
+
+A failed run still records what the boards did in `site-state.json`, so the next run knows which blocks are new, and it leaves `index.html` untouched. Boards that were already blocking on the previous run are reported as warnings, not errors, so a permanently blocked board does not fail every run.
+
+The database `data/jobs.db` is committed on purpose: it is the memory of everything the radar has seen, so a day with a small sweep still shows a full page, and a role keeps its original "first seen" date. Roles no board has listed for `public.retention_days` (45) are dropped.
+
+## Widening the region
+
+Everything about where the radar looks lives in the `region` block of `config.json`. Nothing else needs editing.
+
+| key | what it does |
+| --- | --- |
+| `label`, `title`, `eyebrow`, `lede` | the wording at the top of the page |
+| `slug` | the Wuzzuf listing path: `Jobs-in-{slug}` |
+| `query` | the location string for LinkedIn and Indeed |
+| `arabic` | the Arabic keyword for Tanqeeb |
+| `match` | what counts as inside the region, matched against each board's own location text |
+| `areas` | the filter buttons, most specific first, each with the words that identify it |
+
+To cover all of Egypt, for example: set `label` to `Egypt`, `title` to `Egypt Job Radar`, `slug` to `Egypt`, `query` to `Egypt`, `arabic` to `مصر`, replace `match` with the governorates you want to keep (or with `["egypt"]`), and replace `areas` with one entry per governorate. Then raise `public.min_listings` and the `max_pages` of each source in `sources`, because a wider sweep returns far more rows.
 
 ## The dashboard
 
-`site/dashboard.html` is driven by three CSV files in `data/` that you edit in Excel, Google Sheets or any text editor:
+`site/dashboard.html` is his own page and is never published. It is driven by three CSV files in `data/` that you edit in Excel, Google Sheets or any text editor:
 
 | file | columns |
 | --- | --- |
@@ -56,9 +90,7 @@ Useful flags:
 | `data/money.csv` | `date, kind (income/expense), label, amount_egp, notes` |
 | `data/content.csv` | `date, platform, title, status, link, notes` |
 
-Add a row, run the script again, and the page updates. It only shows numbers it can compute from those rows: applications total, awaiting reply, needs you, replied, interviews, offers, reply rate, days out per row; income, expenses and net against a monthly target in `config.json`; content tracked, published and in progress. Status words drive the colour.
-
-The rows shipped in `data/` are demo rows. The dashboard page is generated locally and is not published with the demo.
+Add a row, run `python3 run.py` again, and the page updates. It only shows numbers it can compute from those rows. The rows shipped in `data/` are demo rows.
 
 ## Tests
 
@@ -66,11 +98,10 @@ The rows shipped in `data/` are demo rows. The dashboard page is generated local
 python3 -m unittest discover -s tests
 ```
 
-The fixtures in `tests/fixtures/` are responses captured from the live boards, so the tests fail loudly if a board changes its markup and a parser starts returning nothing.
+The parser tests use captured HTML fixtures in `tests/fixtures/`, so they fail loudly if a board changes its markup and a parser starts returning nothing. `tests/test_public.py` covers the area labels, the region config, the publish gate, and what the public page ships.
 
 ## Notes
 
 - Board markup changes often, so each source parser is small and separate, with its own fixture.
-- Postings are de-duplicated on a normalised URL and title, so a daily run does not repeat the same role.
-- The rendered page is deliberately static: a snapshot, not a service.
 - Requests are throttled per host with a pause between them, and a board that blocks the sweep is reported on the page rather than retried in a loop.
+- The radar never logs in anywhere: everything it reads is a public listing page.

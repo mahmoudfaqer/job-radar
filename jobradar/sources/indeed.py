@@ -11,7 +11,7 @@ from urllib.parse import quote_plus, urljoin
 
 from ..htmldom import parse
 from ..net import BlockedError
-from .base import Job, SourceResult, clean
+from .base import Job, SourceResult, clean, url_for
 
 NAME = "indeed"
 LABEL = "Indeed Egypt (best effort)"
@@ -24,7 +24,7 @@ def fetch(cfg, fetcher, verbose=False):
     blocked = None
 
     for keywords in cfg.get("keywords", []):
-        url = template.format(keywords=quote_plus(keywords))
+        url = url_for(template, cfg.get("region"), keywords=quote_plus(keywords))
         try:
             html = fetcher.get(url)
         except BlockedError as exc:

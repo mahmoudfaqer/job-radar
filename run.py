@@ -37,6 +37,8 @@ def parse_args(argv=None):
     parser.add_argument("--inbox", default=os.path.join(HERE, "inbox"))
     parser.add_argument("--no-fetch", action="store_true", help="skip the boards, just re-render")
     parser.add_argument("--no-inbox", action="store_true", help="skip saved pages")
+    parser.add_argument("--no-dashboard", action="store_true",
+                        help="do not write the personal dashboard page")
     parser.add_argument("--verbose", action="store_true")
     return parser.parse_args(argv)
 
@@ -93,9 +95,10 @@ def main(argv=None):
     store.finish_run(conn, run_id, len(new_rows), len(all_rows))
 
     generated_at = started.strftime("%d %b %Y, %H:%M")
-    render.render(conn, args.out, generated_at)
-    dashboard.render(os.path.dirname(os.path.abspath(args.db)), args.dashboard_out,
-                     generated_at, cfg.get("dashboard", {}).get("income_goal_egp"))
+    render.render(conn, args.out, generated_at, cfg)
+    if not args.no_dashboard:
+        dashboard.render(os.path.dirname(os.path.abspath(args.db)), args.dashboard_out,
+                         generated_at, cfg.get("dashboard", {}).get("income_goal_egp"))
 
     print_digest(results, new_rows, all_rows, fits_total, args.out, started)
     return 0
@@ -140,8 +143,7 @@ def print_digest(results, new_rows, all_rows, fits_total, out_path, started):
               "work, or too senior)." % len(other_new))
 
     print()
-    print("Pages: %s" % out_path)
-    print("       %s" % out_path.replace("index.html", "dashboard.html"))
+    print("Page: %s" % out_path)
 
 
 if __name__ == "__main__":

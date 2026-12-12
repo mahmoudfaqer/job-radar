@@ -155,3 +155,18 @@ def is_new(first_seen, hours=24):
     except (TypeError, ValueError):
         return False
     return datetime.now(timezone.utc).astimezone() - seen_at < timedelta(hours=hours)
+
+
+def drop_stale(conn, days):
+    """Forget roles no board has listed for this many days.
+
+    Without it the database only grows, and the page fills with roles that
+    closed months ago.
+    """
+    if not days:
+        return 0
+    cutoff = (datetime.now(timezone.utc).astimezone()
+              - timedelta(days=int(days))).isoformat(timespec="seconds")
+    cursor = conn.execute("DELETE FROM jobs WHERE last_seen < ?", (cutoff,))
+    conn.commit()
+    return cursor.rowcount
