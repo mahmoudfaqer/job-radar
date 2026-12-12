@@ -3,9 +3,12 @@ name: Refresh the radar
 # Once a day, and on demand from the Actions tab.
 on:
   schedule:
-    # 04:20 UTC = 06:20 in Cairo. Off the hour so it does not queue with
-    # every other scheduled job on GitHub.
+    # Two attempts a day: 04:20 UTC (06:20 Cairo) and 16:20 UTC (18:20 Cairo).
+    # A board that rate-limits the morning run usually answers the evening one,
+    # and the publish gate keeps the page safe when both are refused. Off the
+    # hour so the run does not queue behind every other scheduled job.
     - cron: "20 4 * * *"
+    - cron: "20 16 * * *"
   workflow_dispatch:
 
 permissions:
