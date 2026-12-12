@@ -63,7 +63,7 @@ header {
   background: linear-gradient(140deg, var(--brand-a) 0%, var(--brand-b) 58%, var(--brand-c) 100%);
   color: #fff;
   border-radius: 22px;
-  padding: 22px 20px 18px;
+  padding: 18px 20px 14px;
   box-shadow: 0 14px 34px rgba(6, 43, 58, .28);
   position: relative;
   overflow: hidden;
@@ -82,13 +82,13 @@ header h1 {
   margin: 0 0 6px; font-size: 26px; line-height: 1.15; letter-spacing: -0.4px;
   font-weight: 800;
 }
-header p.lede { margin: 0 0 16px; color: #cfe6e2; font-size: 14px; max-width: 46ch; }
+header p.lede { margin: 0 0 12px; color: #cfe6e2; font-size: 14px; max-width: 46ch; }
 .stats { display: flex; gap: 8px; position: relative; z-index: 1; }
 .stat {
   flex: 1 1 0; min-width: 0;
   background: rgba(255, 255, 255, .12);
   border: 1px solid rgba(255, 255, 255, .18);
-  border-radius: 14px; padding: 9px 11px;
+  border-radius: 14px; padding: 8px 10px;
 }
 .stat b { display: block; font-size: 21px; font-weight: 800; line-height: 1.1; }
 .stat span {
@@ -96,7 +96,7 @@ header p.lede { margin: 0 0 16px; color: #cfe6e2; font-size: 14px; max-width: 46
   color: #cfe6e2; margin-top: 2px;
 }
 .updated {
-  margin: 12px 0 0; font-size: 12px; color: #a9d8cf;
+  margin: 9px 0 0; font-size: 12px; color: #a9d8cf;
   display: flex; align-items: center; gap: 6px;
 }
 .dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; display: inline-block; }

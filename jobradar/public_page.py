@@ -30,7 +30,7 @@ PUBLIC_CSS = """
 .setup p.note { margin: 0; font-size: 12.5px; color: var(--muted); }
 .setup .label {
   font-size: 10.5px; letter-spacing: .9px; text-transform: uppercase;
-  color: var(--muted); font-weight: 800; margin: 12px 0 0;
+  color: var(--muted); font-weight: 800; margin: 9px 0 0;
 }
 .setup .go {
   font: inherit; font-size: 14px; font-weight: 700; padding: 10px 16px;
@@ -56,7 +56,7 @@ PUBLIC_CSS = """
 /* ---- controls ---- */
 .controls {
   background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-  padding: 12px 13px 13px; box-shadow: var(--shadow); margin: 14px 0 0;
+  padding: 10px 13px 11px; box-shadow: var(--shadow); margin: 14px 0 0;
 }
 .controls input[type=search] {
   width: 100%; font: inherit; font-size: 15px; padding: 11px 12px;
@@ -67,7 +67,7 @@ PUBLIC_CSS = """
   font-size: 10.5px; letter-spacing: .9px; text-transform: uppercase;
   color: var(--muted); font-weight: 800; margin: 12px 0 0;
 }
-.chiprow { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0 0; }
+.chiprow { display: flex; flex-wrap: wrap; gap: 6px; margin: 5px 0 0; }
 .chipbtn {
   font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: .2px;
   padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line);
