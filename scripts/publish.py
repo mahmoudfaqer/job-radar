@@ -59,7 +59,10 @@ def evaluate(results, listings, previous, public):
     fatal = []
     notes = []
     previous_sources = (previous or {}).get("sources") or {}
-    answered = [result for result in results if result.status == "ok"]
+    # A board cut off part-way still answered: it delivered listings, and the
+    # count checks below are what decide whether the page is safe to publish.
+    answered = [result for result in results
+                if result.status == "ok" or result.count]
     blocked = [result for result in results if result.status in ("blocked", "error")]
 
     for result in blocked:

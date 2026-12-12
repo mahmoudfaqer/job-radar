@@ -105,6 +105,19 @@ class GateTest(unittest.TestCase):
         self.assertEqual(fatal, [])
         self.assertTrue(any("partial sweep" in note for note in notes))
 
+    def test_only_partial_sweeps_still_publish(self):
+        # Every board refused, but one delivered listings before it did: that
+        # is a page worth publishing, so it must not read as "no board answered".
+        partial = SourceResult(source="linkedin", status="blocked",
+                               jobs=[Job(source="linkedin", title="t")] * 80,
+                               detail="HTTP 429")
+        fatal, notes = publish.evaluate(
+            [partial, self.result("wuzzuf", "blocked")],
+            listings=97, previous={"listings": 96, "sources": {"linkedin": "ok"}},
+            public=self.public)
+        self.assertEqual(fatal, [])
+        self.assertTrue(any("partial sweep" in note for note in notes))
+
     def test_no_board_answering_fails(self):
         fatal, _ = publish.evaluate(
             [self.result("wuzzuf", "blocked"), self.result("tanqeeb", "blocked")],

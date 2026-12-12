@@ -277,7 +277,7 @@ def render(conn, out_path, generated_at, cfg=None):
     # -- sources ----------------------------------------------------------
     # Only the boards that answered this run. Which boards refused, and why,
     # is a diagnostic for the run log and site-state.json, not for a visitor.
-    answered = [source for source in sources if source["status"] == "ok"]
+    answered = [source for source in sources if source["found"]]
     if answered:
         out.append('<h2 class="section"><span>Boards swept</span><em>%s</em></h2>'
                    % escape(generated_at))
