@@ -9,8 +9,9 @@ It sweeps the boards, merges what it finds into data/jobs.db, renders the
 public page to a temporary file, and only then decides whether the sweep is
 healthy enough to publish:
 
-* a board that answered on the last run and is blocking now fails the run
-  loudly, so a board dying is never discovered weeks later;
+* a board that answered on the last run and now returns nothing fails the run
+  loudly, so a board dying is never discovered weeks later (a board cut off
+  part-way through, which still delivered listings, is a warning);
 * a sweep that returns too few listings, or a page that would shrink sharply,
   leaves the published page exactly as it was and fails the run.
 
@@ -62,7 +63,11 @@ def evaluate(results, listings, previous, public):
     for result in blocked:
         line = "%s reported %s (%s)" % (result.source, result.status,
                                         result.detail or "no detail")
-        if previous_sources.get(result.source) == "ok":
+        if result.count:
+            # Cut off part-way but still delivered listings: the page is fine,
+            # the run should not stop, but the log has to say so.
+            notes.append("partial sweep from " + line)
+        elif previous_sources.get(result.source) == "ok":
             fatal.append("a board that answered on the last run is blocking now: " + line)
         else:
             notes.append(line)

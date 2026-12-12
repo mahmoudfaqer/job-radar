@@ -57,7 +57,7 @@ python3 run.py
 
 And it fails the run, loudly, in the log, when:
 
-- a board that answered on the previous run is blocking now (each block is printed as an error annotation with the board and the HTTP status);
+- a board that answered on the previous run now returns nothing (printed as an error annotation with the board and the HTTP status). A board cut off part-way but still delivering listings is a warning, so a rate limit does not freeze the page;
 - no board answered at all;
 - the page would be too thin or would shrink sharply.
 

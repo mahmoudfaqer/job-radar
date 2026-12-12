@@ -62,8 +62,8 @@ class GateTest(unittest.TestCase):
     public = {"min_listings": 25, "max_drop_ratio": 0.7}
 
     def result(self, source, status, count=10):
-        return SourceResult(source=source, status=status,
-                            jobs=[Job(source=source, title="t")] * count,
+        jobs = [Job(source=source, title="t")] * count if status == "ok" else []
+        return SourceResult(source=source, status=status, jobs=jobs,
                             detail="" if status == "ok" else "HTTP 403")
 
     def test_healthy_sweep_publishes(self):
@@ -88,6 +88,19 @@ class GateTest(unittest.TestCase):
             public=self.public)
         self.assertEqual(fatal, [])
         self.assertEqual(len(notes), 1)
+
+    def test_partial_block_still_publishes_with_a_note(self):
+        # LinkedIn answers a page, then rate-limits the next one: what it did
+        # return is worth publishing, so this is a warning and not a stop.
+        partial = SourceResult(source="linkedin", status="blocked",
+                               jobs=[Job(source="linkedin", title="t")] * 30,
+                               detail="HTTP 429")
+        fatal, notes = publish.evaluate(
+            [partial, self.result("tanqeeb", "ok")],
+            listings=97, previous={"listings": 96, "sources": {"linkedin": "ok"}},
+            public=self.public)
+        self.assertEqual(fatal, [])
+        self.assertTrue(any("partial sweep" in note for note in notes))
 
     def test_no_board_answering_fails(self):
         fatal, _ = publish.evaluate(
