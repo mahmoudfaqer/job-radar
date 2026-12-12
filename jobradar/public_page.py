@@ -275,18 +275,18 @@ def render(conn, out_path, generated_at, cfg=None):
         out.append('<p class="empty-state">No roles yet. The sweep runs on a schedule; this page shows when it last updated.</p>')
 
     # -- sources ----------------------------------------------------------
-    if sources:
-        out.append('<h2 class="section"><span>Boards swept</span><em>this run</em></h2>')
+    # Only the boards that answered this run. Which boards refused, and why,
+    # is a diagnostic for the run log and site-state.json, not for a visitor.
+    answered = [source for source in sources if source["status"] == "ok"]
+    if answered:
+        out.append('<h2 class="section"><span>Boards swept</span><em>%s</em></h2>'
+                   % escape(generated_at))
         out.append('<div class="sources">')
-        for source in sources:
-            detail = ('<p class="detail">%s</p>' % escape(source["detail"])
-                      if source["detail"] else "")
+        for source in answered:
             out.append(
                 '<div class="source">'
-                '<span><b>%s</b><span class="count">%d listings</span></span>'
-                '<span class="state %s">%s</span>%s</div>'
-                % (escape(_pretty(source["source"])), source["found"],
-                   escape(source["status"]), escape(source["status"]), detail)
+                '<span><b>%s</b><span class="count">%d listings</span></span></div>'
+                % (escape(_pretty(source["source"])), source["found"])
             )
         out.append("</div>")
 

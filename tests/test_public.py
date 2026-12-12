@@ -189,6 +189,31 @@ class PublicPageTest(unittest.TestCase):
         with open(out, encoding="utf-8") as handle:
             return handle.read()
 
+    def test_boards_section_lists_only_the_boards_that_answered(self):
+        cfg = config.load(os.path.join(HERE, "config.json"))
+        tmp = tempfile.mkdtemp()
+        conn = store.connect(os.path.join(tmp, "jobs.db"))
+        scorer = scoring.Scorer(cfg)
+        store.save_jobs(conn, scorer.score_all([
+            Job(source="linkedin", title="Production Engineer", company="Steel Works",
+                location="Suez, Egypt", url="https://example.test/3"),
+        ]))
+        run_id = store.start_run(conn)
+        store.log_source(conn, run_id, "linkedin", "ok", 13, "")
+        store.log_source(conn, run_id, "wuzzuf", "blocked", 0,
+                         "wuzzuf.net answered 403 with a block or bot-check page")
+        store.finish_run(conn, run_id, 1, 1)
+        out = os.path.join(tmp, "index.html")
+        public_page.render(conn, out, "12 Dec 2026, 10:14", cfg)
+        with open(out, encoding="utf-8") as handle:
+            html = handle.read()
+        self.assertIn("Boards swept", html)
+        self.assertIn("LinkedIn", html)
+        self.assertIn("12 Dec 2026, 10:14", html)
+        self.assertNotIn("Wuzzuf", html)
+        self.assertNotIn("bot-check page", html)
+        self.assertNotIn(">blocked<", html)
+
     def test_page_has_search_and_both_filters(self):
         html = self.build(dashboard_link=False)
         self.assertIn('id="q"', html)
