@@ -220,5 +220,336 @@
     "min_listings": 25,
     "max_drop_ratio": 0.7,
     "retention_days": 45
-  }
+  },
+  "fields": [
+    {
+      "id": "it",
+      "label": "IT & software",
+      "keywords": [
+        "it support",
+        "technical support",
+        "it specialist",
+        "it officer",
+        "it engineer",
+        "it administrator",
+        "it technician",
+        "information technology",
+        "helpdesk",
+        "help desk",
+        "service desk",
+        "desktop support",
+        "network administrator",
+        "network engineer",
+        "system administrator",
+        "sysadmin",
+        "infrastructure",
+        "cybersecurity",
+        "security operations",
+        "devops",
+        "software engineer",
+        "software developer",
+        "web developer",
+        "mobile developer",
+        "full stack",
+        "frontend",
+        "backend",
+        "application support",
+        "erp",
+        "odoo",
+        "programmer"
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Data & analytics",
+      "keywords": [
+        "data entry",
+        "data analyst",
+        "data analysis",
+        "data analytics",
+        "data quality",
+        "data collection",
+        "data specialist",
+        "business intelligence",
+        "power bi",
+        "sql",
+        "database",
+        "reporting analyst",
+        "statistician",
+        "analytics"
+      ]
+    },
+    {
+      "id": "engineering",
+      "label": "Engineering",
+      "keywords": [
+        "civil engineer",
+        "mechanical engineer",
+        "electrical engineer",
+        "site engineer",
+        "planning engineer",
+        "qc engineer",
+        "qa engineer",
+        "maintenance engineer",
+        "structural engineer",
+        "instrumentation",
+        "hse",
+        "safety engineer",
+        "project engineer",
+        "design engineer",
+        "draftsman",
+        "autocad",
+        "surveyor",
+        "telecom engineer",
+        "engineer"
+      ]
+    },
+    {
+      "id": "manufacturing",
+      "label": "Manufacturing & quality",
+      "keywords": [
+        "production",
+        "operator",
+        "technician",
+        "quality control",
+        "quality assurance",
+        "welding",
+        "machine",
+        "factory",
+        "assembly",
+        "shift leader",
+        "foreman",
+        "cnc",
+        "boilers",
+        "utilities",
+        "quality inspection",
+        "quality engineer",
+        "qc inspector",
+        "steel",
+        "metal"
+      ]
+    },
+    {
+      "id": "sales",
+      "label": "Sales & business development",
+      "keywords": [
+        "sales",
+        "business development",
+        "account manager",
+        "key account",
+        "telesales",
+        "showroom",
+        "branch manager",
+        "area manager",
+        "sales representative"
+      ]
+    },
+    {
+      "id": "marketing",
+      "label": "Marketing & content",
+      "keywords": [
+        "marketing",
+        "social media",
+        "seo",
+        "content creator",
+        "content writer",
+        "brand",
+        "media buyer",
+        "copywriter",
+        "community manager",
+        "e-commerce",
+        "ecommerce"
+      ]
+    },
+    {
+      "id": "design",
+      "label": "Design & creative",
+      "keywords": [
+        "graphic designer",
+        "graphic design",
+        "ui designer",
+        "ux designer",
+        "ui/ux",
+        "video editor",
+        "motion graphics",
+        "photographer",
+        "art director",
+        "illustrator",
+        "designer"
+      ]
+    },
+    {
+      "id": "customer",
+      "label": "Customer service",
+      "keywords": [
+        "customer service",
+        "customer support",
+        "call center",
+        "contact center",
+        "customer care",
+        "client service",
+        "complaints"
+      ]
+    },
+    {
+      "id": "finance",
+      "label": "Accounting & finance",
+      "keywords": [
+        "accountant",
+        "accounting",
+        "finance",
+        "financial",
+        "auditor",
+        "audit",
+        "payable",
+        "receivable",
+        "treasury",
+        "costing",
+        "tax",
+        "bookkeeper",
+        "credit",
+        "collection",
+        "budgeting"
+      ]
+    },
+    {
+      "id": "admin",
+      "label": "Admin & office",
+      "keywords": [
+        "administrative",
+        "admin",
+        "secretary",
+        "receptionist",
+        "office manager",
+        "document controller",
+        "clerk",
+        "personal assistant",
+        "executive assistant"
+      ]
+    },
+    {
+      "id": "hr",
+      "label": "HR & recruitment",
+      "keywords": [
+        "human resources",
+        "recruitment",
+        "recruiter",
+        "talent acquisition",
+        "payroll",
+        "personnel",
+        " hr",
+        "hr "
+      ]
+    },
+    {
+      "id": "logistics",
+      "label": "Logistics & supply chain",
+      "keywords": [
+        "logistics",
+        "supply chain",
+        "warehouse",
+        "procurement",
+        "purchasing",
+        "import",
+        "export",
+        "customs",
+        "storekeeper",
+        "inventory",
+        "fleet",
+        "shipping",
+        "freight",
+        "distribution",
+        "dispatcher",
+        "driver",
+        "delivery"
+      ]
+    },
+    {
+      "id": "healthcare",
+      "label": "Healthcare",
+      "keywords": [
+        "nurse",
+        "physician",
+        "pharmacist",
+        "pharmacy",
+        "medical representative",
+        "medical rep",
+        "clinic",
+        "dentist",
+        "laboratory",
+        "lab technician",
+        "physiotherapist",
+        "healthcare",
+        "hospital",
+        "doctor"
+      ]
+    },
+    {
+      "id": "education",
+      "label": "Teaching & training",
+      "keywords": [
+        "teacher",
+        "instructor",
+        "tutor",
+        "trainer",
+        "education",
+        "school",
+        "kindergarten",
+        "professor",
+        "lecturer",
+        "teaching assistant",
+        "curriculum"
+      ]
+    },
+    {
+      "id": "hospitality",
+      "label": "Hospitality & tourism",
+      "keywords": [
+        "hotel",
+        "waiter",
+        "waitress",
+        "chef",
+        "kitchen",
+        "housekeeping",
+        "tour guide",
+        "travel agent",
+        "reservation",
+        "front desk",
+        "concierge",
+        "barista",
+        "tourism",
+        "restaurant",
+        "hotel receptionist",
+        "guest relations"
+      ]
+    },
+    {
+      "id": "legal",
+      "label": "Legal",
+      "keywords": [
+        "lawyer",
+        "legal",
+        "counsel",
+        "attorney",
+        "paralegal",
+        "contracts"
+      ]
+    },
+    {
+      "id": "translation",
+      "label": "Translation & languages",
+      "keywords": [
+        "translator",
+        "interpreter",
+        "translation",
+        "localization",
+        "subtitling"
+      ]
+    },
+    {
+      "id": "other",
+      "label": "Other roles",
+      "keywords": []
+    }
+  ]
 }

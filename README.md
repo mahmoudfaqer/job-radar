@@ -14,6 +14,17 @@ The live page rebuilds itself every morning from a scheduled GitHub Action. It i
 
 The page has no external dependencies. The styles are inline, the filter is a few lines of plain JavaScript, and the only outbound links are the original job ads, so the file opens from a phone and works offline.
 
+## What a visitor sees
+
+The page is built for whoever opens the link, not for one person's targets:
+
+- **First visit:** it asks what field you work in and where you are. Two taps, and the list keeps only roles in that field and that area. The choice is saved in the visitor's own browser (`localStorage`, key `jobradar.profile.v1`); nothing is sent anywhere, because there is no server.
+- **After that:** a line at the top says what is being shown, with a **Change** button that brings the question back.
+- **If they skip it:** they get every role, newest first, with a search box and field and area buttons to narrow it themselves.
+- **No personal ranking:** the page never shows the owner's fit score, his tiers or his reasons. Ordering is by the date a role was first seen, newest first.
+
+**How the matching works, and where it is wrong:** a role's field is decided by a keyword search over the job title, the longest matching keyword winning, so "technical support" beats a bare "support". It does not read the ad, and it does not know what the employer meant. In the current sweep about one role in five lands in **Other roles** because its title names no field ("Shift Coordinator", "Steel Supervisor"), and some titles land in the wrong field ("Hotel Receptionist" only beats "receptionist" because of the phrase "hotel receptionist"). The field list is the `fields` block in `config.json`: add, remove or re-word keywords there and the page follows on the next build.
+
 ## Layout
 
 ```
@@ -26,7 +37,9 @@ jobradar/net.py        polite HTTP: one request at a time, delay, retries
 jobradar/sources/      one module per job board
 jobradar/scoring.py    tier and keyword scoring
 jobradar/areas.py      which part of the region a listing is in
-jobradar/render.py     the jobs page, with search and filters
+jobradar/render.py     the owner's page, ranked around his own target roles
+jobradar/public_page.py the published page: neutral order, visitor-chosen field and area
+jobradar/fields.py     which field a role is in, from its title
 jobradar/dashboard.py  the personal dashboard page (never published)
 jobradar/inbox.py      reads saved board pages from inbox/
 data/                  the job database and the dashboard CSVs

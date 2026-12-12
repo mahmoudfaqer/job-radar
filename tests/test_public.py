@@ -12,7 +12,7 @@ if os.path.join(HERE, "scripts") not in sys.path:
     sys.path.insert(0, os.path.join(HERE, "scripts"))
 
 import publish
-from jobradar import areas, config, render, scoring, store
+from jobradar import areas, config, fields, public_page, render, scoring, store
 from jobradar.sources.base import Job, SourceResult
 
 
@@ -123,6 +123,48 @@ class GateTest(unittest.TestCase):
         self.assertTrue(any("shrink" in reason for reason in fatal))
 
 
+class FieldTest(unittest.TestCase):
+    def field(self, title):
+        return fields.classify(title, config.load(os.path.join(HERE, "config.json"))["fields"])
+
+    def test_common_market_titles_land_in_their_field(self):
+        cases = {
+            "IT Support Specialist": "it",
+            "Software Developer": "it",
+            "Data Entry Clerk": "data",
+            "Chief Accountant": "finance",
+            "Civil Site Engineer": "engineering",
+            "Production Operator": "manufacturing",
+            "Sales Representative": "sales",
+            "Marketing Specialist": "marketing",
+            "Graphic Designer": "design",
+            "Customer Service Agent": "customer",
+            "HR Generalist": "hr",
+            "Warehouse Supervisor": "logistics",
+            "Pharmacist": "healthcare",
+            "English Teacher": "education",
+            "Hotel Receptionist": "hospitality",
+            "Legal Counsel": "legal",
+            "Chinese Translator": "translation",
+            "Document Controller": "admin",
+        }
+        for title, expected in cases.items():
+            self.assertEqual(self.field(title), expected, title)
+
+    def test_specific_phrase_beats_a_generic_word(self):
+        self.assertEqual(self.field("Technical Support Engineer"), "it")
+        self.assertEqual(self.field("Customer Support Agent"), "customer")
+
+    def test_unknown_titles_fall_back_to_other(self):
+        self.assertEqual(self.field("Shift Coordinator"), "other")
+        self.assertEqual(self.field(""), "other")
+
+    def test_every_field_has_a_label(self):
+        labels = fields.labels(config.load(os.path.join(HERE, "config.json"))["fields"])
+        self.assertEqual(labels["it"], "IT & software")
+        self.assertIn("hospitality", labels)
+
+
 class PublicPageTest(unittest.TestCase):
     def build(self, dashboard_link):
         cfg = config.load(os.path.join(HERE, "config.json"))
@@ -137,7 +179,10 @@ class PublicPageTest(unittest.TestCase):
         ]
         store.save_jobs(conn, scorer.score_all(jobs))
         out = os.path.join(tmp, "index.html")
-        render.render(conn, out, "12 Dec 2026, 06:20", cfg, dashboard_link=dashboard_link)
+        if dashboard_link:
+            render.render(conn, out, "12 Dec 2026, 06:20", cfg, dashboard_link=True)
+        else:
+            public_page.render(conn, out, "12 Dec 2026, 06:20", cfg)
         with open(out, encoding="utf-8") as handle:
             return handle.read()
 
@@ -145,10 +190,26 @@ class PublicPageTest(unittest.TestCase):
         html = self.build(dashboard_link=False)
         self.assertIn('id="q"', html)
         self.assertIn('data-group="area"', html)
-        self.assertIn('data-group="role"', html)
+        self.assertIn('data-group="field"', html)
         self.assertIn('data-value="sokhna"', html)
         self.assertIn('data-area="suez"', html)
-        self.assertIn('data-role=', html)
+        self.assertIn('data-field=', html)
+
+    def test_first_visit_step_is_there_and_remembers_in_the_browser(self):
+        html = self.build(dashboard_link=False)
+        self.assertIn('id="setup"', html)
+        self.assertIn("What do you work in?", html)
+        self.assertIn("jobradar.profile.v1", html)
+        self.assertIn("localStorage", html)
+        self.assertIn('id="who-change"', html)
+        self.assertIn("looks at the job title", html)
+
+    def test_public_page_is_neutral(self):
+        html = self.build(dashboard_link=False)
+        self.assertNotIn("pts</span>", html)
+        self.assertNotIn("IT &amp; support", html)
+        self.assertNotIn('class="why', html)
+        self.assertNotIn("Best fits", html)
 
     def test_public_page_never_links_the_dashboard(self):
         html = self.build(dashboard_link=False)

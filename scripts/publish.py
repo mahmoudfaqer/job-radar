@@ -31,7 +31,7 @@ if HERE not in sys.path:
 
 import run as runner
 from jobradar import config as config_module
-from jobradar import render, scoring, store
+from jobradar import public_page, scoring, store
 from jobradar.net import Fetcher
 
 
@@ -152,7 +152,7 @@ def main(argv=None):
     generated_at = started.strftime("%d %b %Y, %H:%M")
 
     temporary = args.out + ".new"
-    render.render(conn, temporary, generated_at, cfg, dashboard_link=False)
+    public_page.render(conn, temporary, generated_at, cfg)
 
     for note in notes:
         print("::warning::board already blocking: %s" % note)

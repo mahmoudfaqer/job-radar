@@ -213,6 +213,65 @@ footer code { background: #e7ebf2; padding: 1px 5px; border-radius: 5px; font-si
 .chipbtn.on { background: var(--ink); border-color: var(--ink); color: #fff; }
 .controls .count { margin: 11px 0 0; font-size: 12px; color: var(--muted); }
 [hidden] { display: none !important; }
+
+/* ---- setup and the who bar ---- */
+.setup {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 14px 15px 15px; box-shadow: var(--shadow); margin: 14px 0 0;
+}
+.setup h2 { margin: 0 0 4px; font-size: 17px; letter-spacing: -0.2px; }
+.setup p.note { margin: 0; font-size: 12.5px; color: var(--muted); }
+.setup .label {
+  font-size: 10.5px; letter-spacing: .9px; text-transform: uppercase;
+  color: var(--muted); font-weight: 800; margin: 12px 0 0;
+}
+.setup .go {
+  font: inherit; font-size: 14px; font-weight: 700; padding: 10px 16px;
+  border-radius: 12px; border: 1px solid var(--ink); background: var(--ink);
+  color: #fff; cursor: pointer; margin: 14px 8px 0 0;
+}
+.setup .skip {
+  font: inherit; font-size: 13px; font-weight: 600; padding: 10px 4px;
+  border: 0; background: none; color: var(--ink-soft); cursor: pointer;
+  text-decoration: underline;
+}
+.who {
+  margin: 14px 0 0; padding: 11px 13px; border-radius: 12px;
+  background: #e7f4f1; border: 1px solid #bfe3da; color: #08483f;
+  font-size: 13.5px; display: flex; align-items: center; gap: 10px;
+  justify-content: space-between; flex-wrap: wrap;
+}
+.who button {
+  font: inherit; font-size: 13px; font-weight: 700; padding: 6px 12px;
+  border-radius: 999px; border: 1px solid #08483f; background: #fff;
+  color: #08483f; cursor: pointer;
+}
+/* ---- controls ---- */
+.controls {
+  background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+  padding: 12px 13px 13px; box-shadow: var(--shadow); margin: 14px 0 0;
+}
+.controls input[type=search] {
+  width: 100%; font: inherit; font-size: 15px; padding: 11px 12px;
+  border-radius: 12px; border: 1px solid var(--line); background: #f8fafc; color: var(--ink);
+}
+.controls input[type=search]:focus { outline: 2px solid var(--brand-c); outline-offset: 1px; background: #fff; }
+.controls .label {
+  font-size: 10.5px; letter-spacing: .9px; text-transform: uppercase;
+  color: var(--muted); font-weight: 800; margin: 12px 0 0;
+}
+.chiprow { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0 0; }
+.chipbtn {
+  font: inherit; font-size: 12.5px; font-weight: 700; letter-spacing: .2px;
+  padding: 7px 11px; border-radius: 999px; border: 1px solid var(--line);
+  background: #f2f4f7; color: var(--ink-soft); cursor: pointer;
+}
+.chipbtn.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.controls .count { margin: 11px 0 0; font-size: 12px; color: var(--muted); }
+[hidden] { display: none !important; }
+/* ---- cards ---- */
+.job .chip.field { background: #eef1f6; color: var(--ink-soft); }
+.job h3 { margin-top: 0; }
 </style></head><body><main>
 <header>
 <p class="eyebrow">Suez governorate · Ain Sokhna · remote</p>
@@ -220,775 +279,747 @@ footer code { background: #e7ebf2; padding: 1px 5px; border-radius: 5px; font-si
 <p class="lede">Openings near you, swept from the job boards and ranked by how well they fit. New roles are marked.</p>
 <div class="stats">
 <div class="stat"><b>97</b><span>open roles</span></div>
-<div class="stat"><b>12</b><span>good fits</span></div>
+<div class="stat"><b>13</b><span>fields</span></div>
 <div class="stat"><b>97</b><span>new today</span></div>
 </div>
-<p class="updated"><span class="dot"></span>Updated 12 Dec 2026, 02:33</p>
+<p class="updated"><span class="dot"></span>Updated 12 Dec 2026, 02:50</p>
 </header>
+<section class="setup" id="setup" hidden>
+<h2>What do you work in?</h2>
+<p class="note">Pick a field and an area and this page keeps only the roles that fit you. It stays in your browser. Matching looks at the job title, so a few roles will land in the wrong field.</p>
+<p class="label">Your field</p><div class="chiprow">
+<button type="button" class="chipbtn" data-group="field" data-value="it" data-name="IT &amp; software">IT &amp; software <span class="n">2</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="engineering" data-name="Engineering">Engineering <span class="n">19</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="manufacturing" data-name="Manufacturing &amp; quality">Manufacturing &amp; quality <span class="n">12</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="sales" data-name="Sales &amp; business development">Sales &amp; business development <span class="n">3</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="customer" data-name="Customer service">Customer service <span class="n">2</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="finance" data-name="Accounting &amp; finance">Accounting &amp; finance <span class="n">8</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="admin" data-name="Admin &amp; office">Admin &amp; office <span class="n">2</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="hr" data-name="HR &amp; recruitment">HR &amp; recruitment <span class="n">5</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="logistics" data-name="Logistics &amp; supply chain">Logistics &amp; supply chain <span class="n">17</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="healthcare" data-name="Healthcare">Healthcare <span class="n">2</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="education" data-name="Teaching &amp; training">Teaching &amp; training <span class="n">1</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="translation" data-name="Translation &amp; languages">Translation &amp; languages <span class="n">2</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="other" data-name="Other roles">Other roles <span class="n">22</span></button>
+</div>
+<p class="label">Your area</p><div class="chiprow">
+<button type="button" class="chipbtn" data-group="area" data-value="sokhna" data-name="Ain Sokhna">Ain Sokhna <span class="n">32</span></button>
+<button type="button" class="chipbtn" data-group="area" data-value="suez" data-name="Suez">Suez <span class="n">48</span></button>
+<button type="button" class="chipbtn" data-group="area" data-value="elsewhere" data-name="Elsewhere">Elsewhere <span class="n">17</span></button>
+</div>
+<button type="button" class="go" id="setup-go">Show these roles</button>
+<button type="button" class="skip" id="setup-skip">Skip, show everything</button>
+</section>
+<p class="who" id="who" hidden><span id="who-text"></span><button type="button" id="who-change">Change</button></p>
 <section class="controls">
 <input id="q" type="search" autocomplete="off" placeholder="Search title, company or place" aria-label="Search roles">
-<p class="label">Area</p><div class="chiprow">
-<button type="button" class="chipbtn on" data-group="area" data-value="all">All areas <span class="n">97</span></button>
-<button type="button" class="chipbtn" data-group="area" data-value="sokhna">Ain Sokhna <span class="n">32</span></button>
-<button type="button" class="chipbtn" data-group="area" data-value="suez">Suez <span class="n">48</span></button>
-<button type="button" class="chipbtn" data-group="area" data-value="elsewhere">Elsewhere <span class="n">17</span></button>
+<p class="label">Field</p><div class="chiprow">
+<button type="button" class="chipbtn" data-group="field" data-value="all" data-name="All fields">All fields <span class="n">97</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="it" data-name="IT &amp; software">IT &amp; software <span class="n">2</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="engineering" data-name="Engineering">Engineering <span class="n">19</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="manufacturing" data-name="Manufacturing &amp; quality">Manufacturing &amp; quality <span class="n">12</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="sales" data-name="Sales &amp; business development">Sales &amp; business development <span class="n">3</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="customer" data-name="Customer service">Customer service <span class="n">2</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="finance" data-name="Accounting &amp; finance">Accounting &amp; finance <span class="n">8</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="admin" data-name="Admin &amp; office">Admin &amp; office <span class="n">2</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="hr" data-name="HR &amp; recruitment">HR &amp; recruitment <span class="n">5</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="logistics" data-name="Logistics &amp; supply chain">Logistics &amp; supply chain <span class="n">17</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="healthcare" data-name="Healthcare">Healthcare <span class="n">2</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="education" data-name="Teaching &amp; training">Teaching &amp; training <span class="n">1</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="translation" data-name="Translation &amp; languages">Translation &amp; languages <span class="n">2</span></button>
+<button type="button" class="chipbtn" data-group="field" data-value="other" data-name="Other roles">Other roles <span class="n">22</span></button>
 </div>
-<p class="label">Role</p><div class="chiprow">
-<button type="button" class="chipbtn on" data-group="role" data-value="all">All roles <span class="n">97</span></button>
-<button type="button" class="chipbtn" data-group="role" data-value="it">IT &amp; support <span class="n">2</span></button>
-<button type="button" class="chipbtn" data-group="role" data-value="data">Data entry &amp; analysis <span class="n">1</span></button>
-<button type="button" class="chipbtn" data-group="role" data-value="adjacent">Admin &amp; logistics <span class="n">17</span></button>
-<button type="button" class="chipbtn" data-group="role" data-value="other">Other roles <span class="n">77</span></button>
+<p class="label">Area</p><div class="chiprow">
+<button type="button" class="chipbtn" data-group="area" data-value="all" data-name="All areas">All areas <span class="n">97</span></button>
+<button type="button" class="chipbtn" data-group="area" data-value="sokhna" data-name="Ain Sokhna">Ain Sokhna <span class="n">32</span></button>
+<button type="button" class="chipbtn" data-group="area" data-value="suez" data-name="Suez">Suez <span class="n">48</span></button>
+<button type="button" class="chipbtn" data-group="area" data-value="elsewhere" data-name="Elsewhere">Elsewhere <span class="n">17</span></button>
 </div>
 <p class="count" id="count">97 roles</p>
 </section>
-<p class="empty-state" id="none" hidden>No role matches that search. Try a shorter word, or pick another area.</p>
-<div data-block>
-<h2 class="section"><span>Best fits</span><em>12</em></h2>
-<article class="job it" data-role="it" data-area="suez" data-text="it engineer jushi egypt for fiberglass industry s.a.e suez, egypt">
-<div class="top"><span class="chip it">IT &amp; support</span><span class="chip new">New</span><span class="chip ghost">100 pts</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/sghayodyovkb-it-engineer-jushi-egypt-for-fiberglass-industry-s-a-e-suez-egypt" target="_blank" rel="noreferrer" dir="auto">IT Engineer</a></h3>
-<p class="where"><b>Jushi Egypt for fiberglass industry S.A.E</b> &middot; Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 1 month ago</span></p>
-<p class="why ok">matches the IT &amp; support tier</p>
-</article>
-<article class="job it" data-role="it" data-area="suez" data-text="it officer  suez, egypt">
-<div class="top"><span class="chip it">IT &amp; support</span><span class="chip new">New</span><span class="chip ghost">100 pts</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/7jk85vl4jk0o-it-officer-suez-egypt" target="_blank" rel="noreferrer" dir="auto">IT Officer</a></h3>
-<p class="where"><b>Company not named</b> &middot; Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 2 months ago</span></p>
-<p class="why ok">matches the IT &amp; support tier</p>
-</article>
-<article class="job adjacent" data-role="adjacent" data-area="suez" data-text="customs declaration and documentation specialist ruian مصر - السويس">
-<div class="top"><span class="chip adjacent">Admin &amp; logistics</span><span class="chip new">New</span><span class="chip ghost">50 pts</span></div>
+<p class="empty-state" id="none" hidden>Nothing matches that. Try a shorter word, or pick another field.</p>
+<h2 class="section"><span>Roles</span><em>newest first</em></h2>
+<article class="job" data-field="logistics" data-area="suez" data-seen="2026-12-12T02:34:40+02:00" data-text="customs declaration and documentation specialist ruian مصر - السويس">
+<div class="top"><span class="chip field">Logistics &amp; supply chain</span><span class="chip new">New</span></div>
 <h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021366862.html" target="_blank" rel="noreferrer" dir="auto">Customs Declaration and Documentation Specialist</a></h3>
 <p class="where"><b>ruian</b> &middot; مصر - السويس</p>
-<p class="facts"><span>Tanqeeb</span><span>first seen 12 Dec 2026</span><span>posted ٢ نوفمبر ٢٠٢٦</span></p>
-<p class="why ok">matches the Admin &amp; logistics tier</p>
+<p class="facts"><span>Tanqeeb</span><span>added 12 Dec 2026</span><span>posted ٢ نوفمبر ٢٠٢٦</span></p>
 </article>
-<article class="job adjacent" data-role="adjacent" data-area="sokhna" data-text="chinese translator egypt chuan jin nuo chemical co., ltd. ain sokhna, as suways, egypt">
-<div class="top"><span class="chip adjacent">Admin &amp; logistics</span><span class="chip new">New</span><span class="chip ghost">50 pts</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/chinese-translator-at-egypt-chuan-jin-nuo-chemical-co-ltd-4491382572" target="_blank" rel="noreferrer" dir="auto">Chinese Translator</a></h3>
-<p class="where"><b>Egypt Chuan Jin Nuo Chemical Co., Ltd.</b> &middot; Ain Sokhna, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 3 weeks ago</span></p>
-<p class="why ok">matches the Admin &amp; logistics tier</p>
-</article>
-<article class="job adjacent" data-role="adjacent" data-area="sokhna" data-text="procurement engineer - electrical saffly egypt ain sokhna, as suways, egypt">
-<div class="top"><span class="chip adjacent">Admin &amp; logistics</span><span class="chip new">New</span><span class="chip ghost">50 pts</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/procurement-engineer-electrical-at-saffly-egypt-4499236323" target="_blank" rel="noreferrer" dir="auto">Procurement Engineer - Electrical</a></h3>
-<p class="where"><b>SAFfly Egypt</b> &middot; Ain Sokhna, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 4 days ago</span></p>
-<p class="why ok">matches the Admin &amp; logistics tier</p>
-</article>
-<article class="job adjacent" data-role="adjacent" data-area="suez" data-text="facility coordinator (egypt, suez) cbre excellerate suez, as suways, egypt">
-<div class="top"><span class="chip adjacent">Admin &amp; logistics</span><span class="chip new">New</span><span class="chip ghost">50 pts</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/facility-coordinator-egypt-suez-at-cbre-excellerate-4495523237" target="_blank" rel="noreferrer" dir="auto">Facility Coordinator (Egypt, Suez)</a></h3>
-<p class="where"><b>CBRE Excellerate</b> &middot; Suez, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
-<p class="why ok">matches the Admin &amp; logistics tier</p>
-</article>
-<article class="job adjacent" data-role="adjacent" data-area="sokhna" data-text="administrative assistant &amp; translator (arabic–chinese) cscec international facade egypt co ltd ain sokhna, suez, egypt">
-<div class="top"><span class="chip adjacent">Admin &amp; logistics</span><span class="chip new">New</span><span class="chip ghost">50 pts</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/dbdck5cbpdmv-administrative-assistant-translator-arabic-chinese-cscec-international-facade-egypt-co-ltd-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Administrative Assistant &amp; Translator (Arabic–Chinese)</a></h3>
-<p class="where"><b>CSCEC International Facade Egypt Co Ltd</b> &middot; Ain Sokhna, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 2 months ago</span></p>
-<p class="why ok">matches the Admin &amp; logistics tier</p>
-</article>
-<article class="job adjacent" data-role="adjacent" data-area="sokhna" data-text="chinese translator cscec international facade egypt co ltd ain sokhna, suez, egypt">
-<div class="top"><span class="chip adjacent">Admin &amp; logistics</span><span class="chip new">New</span><span class="chip ghost">50 pts</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/rcgh7yazzeab-chinese-translator-cscec-international-facade-egypt-co-ltd-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Chinese Translator</a></h3>
-<p class="where"><b>CSCEC International Facade Egypt Co Ltd</b> &middot; Ain Sokhna, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 2 months ago</span></p>
-<p class="why ok">matches the Admin &amp; logistics tier</p>
-</article>
-<article class="job adjacent" data-role="adjacent" data-area="sokhna" data-text="customs declaration and documentation specialist ruian ain sokhna, suez, egypt">
-<div class="top"><span class="chip adjacent">Admin &amp; logistics</span><span class="chip new">New</span><span class="chip ghost">50 pts</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/elaakjttlli9-customs-declaration-and-documentation-specialist-ruian-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Customs Declaration and Documentation Specialist</a></h3>
-<p class="where"><b>ruian</b> &middot; Ain Sokhna, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 1 month ago</span></p>
-<p class="why ok">matches the Admin &amp; logistics tier</p>
-</article>
-<article class="job adjacent" data-role="adjacent" data-area="suez" data-text="procurement specialist saint-gobain suez, egypt">
-<div class="top"><span class="chip adjacent">Admin &amp; logistics</span><span class="chip new">New</span><span class="chip ghost">50 pts</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/2orvbm2m83ju-procurement-specialist-saint-gobain-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Procurement Specialist</a></h3>
-<p class="where"><b>Saint-Gobain</b> &middot; Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 25 days ago</span></p>
-<p class="why ok">matches the Admin &amp; logistics tier</p>
-</article>
-<article class="job adjacent" data-role="adjacent" data-area="sokhna" data-text="corporate operations officer emirates nbd egypt ain sokhna, as suways, egypt">
-<div class="top"><span class="chip adjacent">Admin &amp; logistics</span><span class="chip new">New</span><span class="chip ghost">50 pts</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/corporate-operations-officer-at-emirates-nbd-egypt-4498410675" target="_blank" rel="noreferrer" dir="auto">Corporate Operations Officer</a></h3>
-<p class="where"><b>Emirates NBD Egypt</b> &middot; Ain Sokhna, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 4 days ago</span></p>
-<p class="why ok">matches the Admin &amp; logistics tier</p>
-</article>
-<article class="job adjacent" data-role="adjacent" data-area="sokhna" data-text="hr site admin manpower egypt ain sokhna, as suways, egypt">
-<div class="top"><span class="chip adjacent">Admin &amp; logistics</span><span class="chip new">New</span><span class="chip ghost">50 pts</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/hr-site-admin-at-manpower-egypt-4489757390" target="_blank" rel="noreferrer" dir="auto">HR Site Admin</a></h3>
-<p class="where"><b>Manpower Egypt</b> &middot; Ain Sokhna, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 3 weeks ago</span></p>
-<p class="why ok">matches the Admin &amp; logistics tier</p>
-</article>
-</div>
-<div data-block>
-<h2 class="section"><span>Kept, not a fit</span><em>85</em></h2>
-<details class="more"><summary>Show the 85 roles that did not match (wrong area, wrong kind of work, or too senior)</summary>
-<article class="job data" data-role="data" data-area="suez" data-text="financial planning sr. analyst holcim suez, as suways, egypt">
-<div class="top"><span class="chip data">Data entry &amp; analysis</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/financial-planning-sr-analyst-at-holcim-4491401865" target="_blank" rel="noreferrer" dir="auto">Financial Planning Sr. Analyst</a></h3>
-<p class="where"><b>Holcim</b> &middot; Suez, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 3 weeks ago</span></p>
-<p class="why">title reads as senior or management (&quot;sr.&quot;)</p>
-</article>
-<article class="job adjacent" data-role="adjacent" data-area="sokhna" data-text="head of procurement elsewedy electric ain sokhna, as suways, egypt">
-<div class="top"><span class="chip adjacent">Admin &amp; logistics</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/head-of-procurement-at-elsewedy-electric-4498957614" target="_blank" rel="noreferrer" dir="auto">Head of Procurement</a></h3>
-<p class="where"><b>ELSEWEDY ELECTRIC</b> &middot; Ain Sokhna, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 5 days ago</span></p>
-<p class="why">title reads as senior or management (&quot;head of&quot;)</p>
-</article>
-<article class="job adjacent" data-role="adjacent" data-area="suez" data-text="general director of procurement &amp; stores administration guic_official suez, as suways, egypt">
-<div class="top"><span class="chip adjacent">Admin &amp; logistics</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/general-director-of-procurement-stores-administration-at-guic-official-4493689989" target="_blank" rel="noreferrer" dir="auto">General Director of Procurement &amp; Stores Administration</a></h3>
-<p class="where"><b>GUIC_Official</b> &middot; Suez, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
-<p class="why">title reads as senior or management (&quot;director&quot;)</p>
-</article>
-<article class="job adjacent" data-role="adjacent" data-area="suez" data-text="inbound logistics senior manager savola suez, suez, egypt">
-<div class="top"><span class="chip adjacent">Admin &amp; logistics</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/lfdqwnyvzkbn-inbound-logistics-senior-manager-savola-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Inbound Logistics Senior Manager</a></h3>
-<p class="where"><b>SAVOLA</b> &middot; Suez, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 1 month ago</span></p>
-<p class="why">title reads as senior or management (&quot;manager&quot;)</p>
-</article>
-<article class="job adjacent" data-role="adjacent" data-area="elsewhere" data-text="export sales coordinator sika badr city, cairo, egypt">
-<div class="top"><span class="chip adjacent">Admin &amp; logistics</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/export-sales-coordinator-at-sika-4490860714" target="_blank" rel="noreferrer" dir="auto">EXPORT SALES COORDINATOR</a></h3>
-<p class="where"><b>Sika</b> &middot; Badr City, Cairo, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 1 week ago</span></p>
-<p class="why">outside Suez &amp; Ain Sokhna and not remote</p>
-</article>
-<article class="job adjacent" data-role="adjacent" data-area="elsewhere" data-text="material flow planning &amp; warehouse engineer team leader leoni egypt badr city, cairo, egypt">
-<div class="top"><span class="chip adjacent">Admin &amp; logistics</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/material-flow-planning-warehouse-engineer-team-leader-at-leoni-egypt-4496911133" target="_blank" rel="noreferrer" dir="auto">Material Flow Planning &amp; Warehouse Engineer Team Leader</a></h3>
-<p class="where"><b>LEONI EGYPT</b> &middot; Badr City, Cairo, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 1 week ago</span></p>
-<p class="why">outside Suez &amp; Ain Sokhna and not remote</p>
-</article>
-<article class="job adjacent" data-role="adjacent" data-area="elsewhere" data-text="procurement management expert leoni egypt badr city, cairo, egypt">
-<div class="top"><span class="chip adjacent">Admin &amp; logistics</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/procurement-management-expert-at-leoni-egypt-4486053234" target="_blank" rel="noreferrer" dir="auto">Procurement Management Expert</a></h3>
-<p class="where"><b>LEONI EGYPT</b> &middot; Badr City, Cairo, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
-<p class="why">outside Suez &amp; Ain Sokhna and not remote</p>
-</article>
-<article class="job adjacent" data-role="adjacent" data-area="elsewhere" data-text="procurement productivity leader schneider electric qesm badr, cairo, egypt">
-<div class="top"><span class="chip adjacent">Admin &amp; logistics</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/procurement-productivity-leader-at-schneider-electric-4472548255" target="_blank" rel="noreferrer" dir="auto">Procurement Productivity Leader</a></h3>
-<p class="where"><b>Schneider Electric</b> &middot; Qesm Badr, Cairo, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 1 week ago</span></p>
-<p class="why">outside Suez &amp; Ain Sokhna and not remote</p>
-</article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="electrical planning engineer (sokhna plant) holcim egypt ataka-el sokhna, as suways, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/electrical-planning-engineer-sokhna-plant-at-holcim-egypt-4494322848" target="_blank" rel="noreferrer" dir="auto">Electrical Planning Engineer (Sokhna Plant)</a></h3>
-<p class="where"><b>Holcim Egypt</b> &middot; Ataka-El Sokhna, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
-</article>
-<article class="job other" data-role="other" data-area="elsewhere" data-text="export sales agrovia for agricultural services, l.l.c ismailia, al isma&#x27;iliyah, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/export-sales-at-agrovia-for-agricultural-services-l-l-c-4498777214" target="_blank" rel="noreferrer" dir="auto">Export Sales</a></h3>
-<p class="where"><b>Agrovia For Agricultural Services, L.L.C</b> &middot; Ismailia, Al Isma&#x27;iliyah, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 11 hours ago</span></p>
-<p class="why">outside Suez &amp; Ain Sokhna and not remote</p>
-</article>
-<article class="job other" data-role="other" data-area="elsewhere" data-text="head of maintenance management leoni egypt badr city, cairo, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/head-of-maintenance-management-at-leoni-egypt-4489773052" target="_blank" rel="noreferrer" dir="auto">Head of Maintenance Management</a></h3>
-<p class="where"><b>LEONI EGYPT</b> &middot; Badr City, Cairo, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 3 days ago</span></p>
-<p class="why">outside Suez &amp; Ain Sokhna and not remote</p>
-</article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="head of quality &amp; laboratory saffly egypt ain sokhna, as suways, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/head-of-quality-laboratory-at-saffly-egypt-4499259144" target="_blank" rel="noreferrer" dir="auto">Head of Quality &amp; Laboratory</a></h3>
-<p class="where"><b>SAFfly Egypt</b> &middot; Ain Sokhna, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 4 days ago</span></p>
-<p class="why">title reads as senior or management (&quot;head of&quot;)</p>
-</article>
-<article class="job other" data-role="other" data-area="elsewhere" data-text="industrial methods engineer schneider electric badr city, cairo, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/industrial-methods-engineer-at-schneider-electric-4494892541" target="_blank" rel="noreferrer" dir="auto">Industrial Methods Engineer</a></h3>
-<p class="where"><b>Schneider Electric</b> &middot; Badr City, Cairo, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 1 week ago</span></p>
-<p class="why">outside Suez &amp; Ain Sokhna and not remote</p>
-</article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="instrumentation lead (sokhna plant) holcim egypt ataka-el sokhna, as suways, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/instrumentation-lead-sokhna-plant-at-holcim-egypt-4494328493" target="_blank" rel="noreferrer" dir="auto">Instrumentation Lead (Sokhna Plant)</a></h3>
-<p class="where"><b>Holcim Egypt</b> &middot; Ataka-El Sokhna, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
-</article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="mechanical maintenance engineer hayat ain sokhna, as suways, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/mechanical-maintenance-engineer-at-hayat-4498728734" target="_blank" rel="noreferrer" dir="auto">Mechanical Maintenance Engineer</a></h3>
-<p class="where"><b>Hayat</b> &middot; Ain Sokhna, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 1 day ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
-</article>
-<article class="job other" data-role="other" data-area="elsewhere" data-text="preseller pepsico ismailia, al isma&#x27;iliyah, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/preseller-at-pepsico-4491646307" target="_blank" rel="noreferrer" dir="auto">Preseller</a></h3>
-<p class="where"><b>PepsiCo</b> &middot; Ismailia, Al Isma&#x27;iliyah, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 10 hours ago</span></p>
-<p class="why">outside Suez &amp; Ain Sokhna and not remote</p>
-</article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="recruitment specialist cac ain sokhna, as suways, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/recruitment-specialist-at-cac-4499034777" target="_blank" rel="noreferrer" dir="auto">Recruitment Specialist</a></h3>
-<p class="where"><b>CAC</b> &middot; Ain Sokhna, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 3 days ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
-</article>
-<article class="job other" data-role="other" data-area="elsewhere" data-text="sales dispatcher pepsico ismailia, al isma&#x27;iliyah, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/sales-dispatcher-at-pepsico-4494841986" target="_blank" rel="noreferrer" dir="auto">Sales Dispatcher</a></h3>
-<p class="where"><b>PepsiCo</b> &middot; Ismailia, Al Isma&#x27;iliyah, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 1 week ago</span></p>
-<p class="why">outside Suez &amp; Ain Sokhna and not remote</p>
-</article>
-<article class="job other" data-role="other" data-area="elsewhere" data-text="senior process control engineer jade textile ismailia, al isma&#x27;iliyah, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/senior-process-control-engineer-at-jade-textile-4477969657" target="_blank" rel="noreferrer" dir="auto">Senior Process Control Engineer</a></h3>
-<p class="where"><b>Jade Textile</b> &middot; Ismailia, Al Isma&#x27;iliyah, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
-<p class="why">outside Suez &amp; Ain Sokhna and not remote</p>
-</article>
-<article class="job other" data-role="other" data-area="elsewhere" data-text="talent pool - store supervisor - fo ismailia adidas el ismailia, al isma&#x27;iliyah, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/talent-pool-store-supervisor-fo-ismailia-at-adidas-4488240569" target="_blank" rel="noreferrer" dir="auto">Talent Pool - Store Supervisor - FO Ismailia</a></h3>
-<p class="where"><b>adidas</b> &middot; El Ismailia, Al Isma&#x27;iliyah, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 1 week ago</span></p>
-<p class="why">outside Suez &amp; Ain Sokhna and not remote</p>
-</article>
-<article class="job other" data-role="other" data-area="elsewhere" data-text="teacher of english (talent pool-ismailia) british council ismailia, al isma&#x27;iliyah, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/teacher-of-english-talent-pool-ismailia-at-british-council-4494869933" target="_blank" rel="noreferrer" dir="auto">Teacher of English (Talent Pool-Ismailia)</a></h3>
-<p class="where"><b>British Council</b> &middot; Ismailia, Al Isma&#x27;iliyah, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 1 week ago</span></p>
-<p class="why">outside Suez &amp; Ain Sokhna and not remote</p>
-</article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="项目工程师，埃及工厂-project engineer cac ain sokhna, as suways, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
+<article class="job" data-field="engineering" data-area="sokhna" data-seen="2026-12-12T01:57:55+02:00" data-text="项目工程师，埃及工厂-project engineer cac ain sokhna, as suways, egypt">
+<div class="top"><span class="chip field">Engineering</span><span class="chip new">New</span></div>
 <h3><a href="https://eg.linkedin.com/jobs/view/%E9%A1%B9%E7%9B%AE%E5%B7%A5%E7%A8%8B%E5%B8%88%EF%BC%8C%E5%9F%83%E5%8F%8A%E5%B7%A5%E5%8E%82-project-engineer-at-cac-4499028925" target="_blank" rel="noreferrer" dir="auto">项目工程师，埃及工厂-Project Engineer</a></h3>
 <p class="where"><b>CAC</b> &middot; Ain Sokhna, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 3 days ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 3 days ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="electrical engineering (post grad program) holcim egypt suez, as suways, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/electrical-engineering-post-grad-program-at-holcim-egypt-4493788781" target="_blank" rel="noreferrer" dir="auto">Electrical Engineering (Post Grad Program)</a></h3>
-<p class="where"><b>Holcim Egypt</b> &middot; Suez, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="education" data-area="elsewhere" data-seen="2026-12-12T01:57:55+02:00" data-text="teacher of english (talent pool-ismailia) british council ismailia, al isma&#x27;iliyah, egypt">
+<div class="top"><span class="chip field">Teaching &amp; training</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/teacher-of-english-talent-pool-ismailia-at-british-council-4494869933" target="_blank" rel="noreferrer" dir="auto">Teacher of English (Talent Pool-Ismailia)</a></h3>
+<p class="where"><b>British Council</b> &middot; Ismailia, Al Isma&#x27;iliyah, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 1 week ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="inspection engineer - operations omterra suez, as suways, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/inspection-engineer-operations-at-omterra-4497135401" target="_blank" rel="noreferrer" dir="auto">Inspection Engineer - Operations</a></h3>
-<p class="where"><b>Omterra</b> &middot; Suez, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 1 week ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="other" data-area="elsewhere" data-seen="2026-12-12T01:57:55+02:00" data-text="talent pool - store supervisor - fo ismailia adidas el ismailia, al isma&#x27;iliyah, egypt">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/talent-pool-store-supervisor-fo-ismailia-at-adidas-4488240569" target="_blank" rel="noreferrer" dir="auto">Talent Pool - Store Supervisor - FO Ismailia</a></h3>
+<p class="where"><b>adidas</b> &middot; El Ismailia, Al Isma&#x27;iliyah, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 1 week ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="lead - mechanical maintenance holcim suez, as suways, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/lead-mechanical-maintenance-at-holcim-4484771645" target="_blank" rel="noreferrer" dir="auto">Lead - Mechanical Maintenance</a></h3>
-<p class="where"><b>Holcim</b> &middot; Suez, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 6 hours ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="engineering" data-area="elsewhere" data-seen="2026-12-12T01:57:55+02:00" data-text="senior process control engineer jade textile ismailia, al isma&#x27;iliyah, egypt">
+<div class="top"><span class="chip field">Engineering</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/senior-process-control-engineer-at-jade-textile-4477969657" target="_blank" rel="noreferrer" dir="auto">Senior Process Control Engineer</a></h3>
+<p class="where"><b>Jade Textile</b> &middot; Ismailia, Al Isma&#x27;iliyah, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="planning engineer elsewedy electric suez, as suways, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/planning-engineer-at-elsewedy-electric-4496326472" target="_blank" rel="noreferrer" dir="auto">Planning Engineer</a></h3>
-<p class="where"><b>ELSEWEDY ELECTRIC</b> &middot; Suez, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 1 week ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="logistics" data-area="elsewhere" data-seen="2026-12-12T01:57:55+02:00" data-text="sales dispatcher pepsico ismailia, al isma&#x27;iliyah, egypt">
+<div class="top"><span class="chip field">Logistics &amp; supply chain</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/sales-dispatcher-at-pepsico-4494841986" target="_blank" rel="noreferrer" dir="auto">Sales Dispatcher</a></h3>
+<p class="where"><b>PepsiCo</b> &middot; Ismailia, Al Isma&#x27;iliyah, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 1 week ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="senior training/l&amp;d manager egypt chuan jin nuo chemical co., ltd. suez, as suways, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/senior-training-l-d-manager-at-egypt-chuan-jin-nuo-chemical-co-ltd-4494520353" target="_blank" rel="noreferrer" dir="auto">Senior Training/L&amp;D manager</a></h3>
-<p class="where"><b>Egypt Chuan Jin Nuo Chemical Co., Ltd.</b> &middot; Suez, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 1 week ago</span></p>
-<p class="why">title reads as senior or management (&quot;manager&quot;)</p>
+<article class="job" data-field="hr" data-area="sokhna" data-seen="2026-12-12T01:57:55+02:00" data-text="recruitment specialist cac ain sokhna, as suways, egypt">
+<div class="top"><span class="chip field">HR &amp; recruitment</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/recruitment-specialist-at-cac-4499034777" target="_blank" rel="noreferrer" dir="auto">Recruitment Specialist</a></h3>
+<p class="where"><b>CAC</b> &middot; Ain Sokhna, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 3 days ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="service sales specialist(cairo) accelleron suez, as suways, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
+<article class="job" data-field="logistics" data-area="sokhna" data-seen="2026-12-12T01:57:55+02:00" data-text="procurement engineer - electrical saffly egypt ain sokhna, as suways, egypt">
+<div class="top"><span class="chip field">Logistics &amp; supply chain</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/procurement-engineer-electrical-at-saffly-egypt-4499236323" target="_blank" rel="noreferrer" dir="auto">Procurement Engineer - Electrical</a></h3>
+<p class="where"><b>SAFfly Egypt</b> &middot; Ain Sokhna, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 4 days ago</span></p>
+</article>
+<article class="job" data-field="other" data-area="elsewhere" data-seen="2026-12-12T01:57:55+02:00" data-text="preseller pepsico ismailia, al isma&#x27;iliyah, egypt">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/preseller-at-pepsico-4491646307" target="_blank" rel="noreferrer" dir="auto">Preseller</a></h3>
+<p class="where"><b>PepsiCo</b> &middot; Ismailia, Al Isma&#x27;iliyah, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 10 hours ago</span></p>
+</article>
+<article class="job" data-field="engineering" data-area="sokhna" data-seen="2026-12-12T01:57:55+02:00" data-text="mechanical maintenance engineer hayat ain sokhna, as suways, egypt">
+<div class="top"><span class="chip field">Engineering</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/mechanical-maintenance-engineer-at-hayat-4498728734" target="_blank" rel="noreferrer" dir="auto">Mechanical Maintenance Engineer</a></h3>
+<p class="where"><b>Hayat</b> &middot; Ain Sokhna, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 1 day ago</span></p>
+</article>
+<article class="job" data-field="engineering" data-area="sokhna" data-seen="2026-12-12T01:57:55+02:00" data-text="instrumentation lead (sokhna plant) holcim egypt ataka-el sokhna, as suways, egypt">
+<div class="top"><span class="chip field">Engineering</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/instrumentation-lead-sokhna-plant-at-holcim-egypt-4494328493" target="_blank" rel="noreferrer" dir="auto">Instrumentation Lead (Sokhna Plant)</a></h3>
+<p class="where"><b>Holcim Egypt</b> &middot; Ataka-El Sokhna, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
+</article>
+<article class="job" data-field="engineering" data-area="elsewhere" data-seen="2026-12-12T01:57:55+02:00" data-text="industrial methods engineer schneider electric badr city, cairo, egypt">
+<div class="top"><span class="chip field">Engineering</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/industrial-methods-engineer-at-schneider-electric-4494892541" target="_blank" rel="noreferrer" dir="auto">Industrial Methods Engineer</a></h3>
+<p class="where"><b>Schneider Electric</b> &middot; Badr City, Cairo, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 1 week ago</span></p>
+</article>
+<article class="job" data-field="healthcare" data-area="sokhna" data-seen="2026-12-12T01:57:55+02:00" data-text="head of quality &amp; laboratory saffly egypt ain sokhna, as suways, egypt">
+<div class="top"><span class="chip field">Healthcare</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/head-of-quality-laboratory-at-saffly-egypt-4499259144" target="_blank" rel="noreferrer" dir="auto">Head of Quality &amp; Laboratory</a></h3>
+<p class="where"><b>SAFfly Egypt</b> &middot; Ain Sokhna, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 4 days ago</span></p>
+</article>
+<article class="job" data-field="logistics" data-area="sokhna" data-seen="2026-12-12T01:57:55+02:00" data-text="head of procurement elsewedy electric ain sokhna, as suways, egypt">
+<div class="top"><span class="chip field">Logistics &amp; supply chain</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/head-of-procurement-at-elsewedy-electric-4498957614" target="_blank" rel="noreferrer" dir="auto">Head of Procurement</a></h3>
+<p class="where"><b>ELSEWEDY ELECTRIC</b> &middot; Ain Sokhna, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 5 days ago</span></p>
+</article>
+<article class="job" data-field="other" data-area="elsewhere" data-seen="2026-12-12T01:57:55+02:00" data-text="head of maintenance management leoni egypt badr city, cairo, egypt">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/head-of-maintenance-management-at-leoni-egypt-4489773052" target="_blank" rel="noreferrer" dir="auto">Head of Maintenance Management</a></h3>
+<p class="where"><b>LEONI EGYPT</b> &middot; Badr City, Cairo, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 3 days ago</span></p>
+</article>
+<article class="job" data-field="logistics" data-area="elsewhere" data-seen="2026-12-12T01:57:55+02:00" data-text="export sales agrovia for agricultural services, l.l.c ismailia, al isma&#x27;iliyah, egypt">
+<div class="top"><span class="chip field">Logistics &amp; supply chain</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/export-sales-at-agrovia-for-agricultural-services-l-l-c-4498777214" target="_blank" rel="noreferrer" dir="auto">Export Sales</a></h3>
+<p class="where"><b>Agrovia For Agricultural Services, L.L.C</b> &middot; Ismailia, Al Isma&#x27;iliyah, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 11 hours ago</span></p>
+</article>
+<article class="job" data-field="engineering" data-area="sokhna" data-seen="2026-12-12T01:57:55+02:00" data-text="electrical planning engineer (sokhna plant) holcim egypt ataka-el sokhna, as suways, egypt">
+<div class="top"><span class="chip field">Engineering</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/electrical-planning-engineer-sokhna-plant-at-holcim-egypt-4494322848" target="_blank" rel="noreferrer" dir="auto">Electrical Planning Engineer (Sokhna Plant)</a></h3>
+<p class="where"><b>Holcim Egypt</b> &middot; Ataka-El Sokhna, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
+</article>
+<article class="job" data-field="translation" data-area="sokhna" data-seen="2026-12-12T01:57:55+02:00" data-text="chinese translator egypt chuan jin nuo chemical co., ltd. ain sokhna, as suways, egypt">
+<div class="top"><span class="chip field">Translation &amp; languages</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/chinese-translator-at-egypt-chuan-jin-nuo-chemical-co-ltd-4491382572" target="_blank" rel="noreferrer" dir="auto">Chinese Translator</a></h3>
+<p class="where"><b>Egypt Chuan Jin Nuo Chemical Co., Ltd.</b> &middot; Ain Sokhna, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 3 weeks ago</span></p>
+</article>
+<article class="job" data-field="sales" data-area="suez" data-seen="2026-12-12T00:30:59+02:00" data-text="service sales specialist(cairo) accelleron suez, as suways, egypt">
+<div class="top"><span class="chip field">Sales &amp; business development</span><span class="chip new">New</span></div>
 <h3><a href="https://eg.linkedin.com/jobs/view/service-sales-specialist-cairo-at-accelleron-4501354021" target="_blank" rel="noreferrer" dir="auto">Service Sales Specialist(Cairo)</a></h3>
 <p class="where"><b>Accelleron</b> &middot; Suez, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 11 hours ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 11 hours ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="accountant cscec international facade egypt co ltd ain sokhna, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/e4lasv4oi1ex-accountant-cscec-international-facade-egypt-co-ltd-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Accountant</a></h3>
-<p class="where"><b>CSCEC International Facade Egypt Co Ltd</b> &middot; Ain Sokhna, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 2 months ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="other" data-area="suez" data-seen="2026-12-12T00:30:59+02:00" data-text="senior training/l&amp;d manager egypt chuan jin nuo chemical co., ltd. suez, as suways, egypt">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/senior-training-l-d-manager-at-egypt-chuan-jin-nuo-chemical-co-ltd-4494520353" target="_blank" rel="noreferrer" dir="auto">Senior Training/L&amp;D manager</a></h3>
+<p class="where"><b>Egypt Chuan Jin Nuo Chemical Co., Ltd.</b> &middot; Suez, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 1 week ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="accounting manager mhi suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/hkq8rxxfinf2-accounting-manager-mhi-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Accounting Manager</a></h3>
-<p class="where"><b>MHI</b> &middot; Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 2 months ago</span></p>
-<p class="why">title reads as senior or management (&quot;manager&quot;)</p>
+<article class="job" data-field="engineering" data-area="suez" data-seen="2026-12-12T00:30:59+02:00" data-text="planning engineer elsewedy electric suez, as suways, egypt">
+<div class="top"><span class="chip field">Engineering</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/planning-engineer-at-elsewedy-electric-4496326472" target="_blank" rel="noreferrer" dir="auto">Planning Engineer</a></h3>
+<p class="where"><b>ELSEWEDY ELECTRIC</b> &middot; Suez, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 1 week ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="accounts payable lead kandil glass suez, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/veiw9minlggy-accounts-payable-lead-kandil-glass-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Accounts Payable Lead</a></h3>
-<p class="where"><b>Kandil Glass</b> &middot; Suez, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 17 days ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="other" data-area="suez" data-seen="2026-12-12T00:30:59+02:00" data-text="lead - mechanical maintenance holcim suez, as suways, egypt">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/lead-mechanical-maintenance-at-holcim-4484771645" target="_blank" rel="noreferrer" dir="auto">Lead - Mechanical Maintenance</a></h3>
+<p class="where"><b>Holcim</b> &middot; Suez, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 6 hours ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="accounts receivables lead kandil glass ataqah, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/04ayxhlxbbxu-accounts-receivables-lead-kandil-glass-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Accounts Receivables Lead</a></h3>
-<p class="where"><b>Kandil Glass</b> &middot; Ataqah, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 2 months ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="engineering" data-area="suez" data-seen="2026-12-12T00:30:59+02:00" data-text="inspection engineer - operations omterra suez, as suways, egypt">
+<div class="top"><span class="chip field">Engineering</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/inspection-engineer-operations-at-omterra-4497135401" target="_blank" rel="noreferrer" dir="auto">Inspection Engineer - Operations</a></h3>
+<p class="where"><b>Omterra</b> &middot; Suez, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 1 week ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="banks reconciliation sr. accountant kandil glass suez, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/p2rpr7q2ugea-banks-reconciliation-sr-accountant-kandil-glass-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Banks Reconciliation Sr. Accountant</a></h3>
-<p class="where"><b>Kandil Glass</b> &middot; Suez, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 17 days ago</span></p>
-<p class="why">title reads as senior or management (&quot;sr.&quot;)</p>
+<article class="job" data-field="logistics" data-area="suez" data-seen="2026-12-12T00:30:59+02:00" data-text="general director of procurement &amp; stores administration guic_official suez, as suways, egypt">
+<div class="top"><span class="chip field">Logistics &amp; supply chain</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/general-director-of-procurement-stores-administration-at-guic-official-4493689989" target="_blank" rel="noreferrer" dir="auto">General Director of Procurement &amp; Stores Administration</a></h3>
+<p class="where"><b>GUIC_Official</b> &middot; Suez, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="center manager - kidzground - suez innovvette for education suez, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/wdra7rclr0fw-center-manager-kidzground-suez-innovvette-for-education-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Center Manager - KidzGround - Suez</a></h3>
-<p class="where"><b>Innovvette for Education</b> &middot; Suez, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 2 months ago</span></p>
-<p class="why">title reads as senior or management (&quot;manager&quot;)</p>
+<article class="job" data-field="other" data-area="suez" data-seen="2026-12-12T00:30:59+02:00" data-text="facility coordinator (egypt, suez) cbre excellerate suez, as suways, egypt">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/facility-coordinator-egypt-suez-at-cbre-excellerate-4495523237" target="_blank" rel="noreferrer" dir="auto">Facility Coordinator (Egypt, Suez)</a></h3>
+<p class="where"><b>CBRE Excellerate</b> &middot; Suez, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="chief accountant  suez, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/owqsd0lunz4e-chief-accountant-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Chief Accountant</a></h3>
-<p class="where"><b>Company not named</b> &middot; Suez, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 17 days ago</span></p>
-<p class="why">title reads as senior or management (&quot;chief&quot;)</p>
+<article class="job" data-field="engineering" data-area="suez" data-seen="2026-12-12T00:30:59+02:00" data-text="electrical engineering (post grad program) holcim egypt suez, as suways, egypt">
+<div class="top"><span class="chip field">Engineering</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/electrical-engineering-post-grad-program-at-holcim-egypt-4493788781" target="_blank" rel="noreferrer" dir="auto">Electrical Engineering (Post Grad Program)</a></h3>
+<p class="where"><b>Holcim Egypt</b> &middot; Suez, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="chief civil engineer sinoma-cdi ain sokhna, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/ultcbcodmskv-chief-civil-engineer-sinoma-cdi-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Chief Civil Engineer</a></h3>
-<p class="where"><b>Sinoma-cdi</b> &middot; Ain Sokhna, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 2 months ago</span></p>
-<p class="why">title reads as senior or management (&quot;chief&quot;)</p>
-</article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="distributed control system automation manager savola ain sokhna, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/p8902ipjmqdg-distributed-control-system-automation-manager-savola-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Distributed Control System Automation Manager</a></h3>
-<p class="where"><b>SAVOLA</b> &middot; Ain Sokhna, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 2 months ago</span></p>
-<p class="why">title reads as senior or management (&quot;manager&quot;)</p>
-</article>
-<article class="job other" data-role="other" data-area="suez" data-text="driver cscec international facade egypt co ltd ataqah, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/u6stc9tlkeo5-driver-cscec-international-facade-egypt-co-ltd-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Driver</a></h3>
-<p class="where"><b>CSCEC International Facade Egypt Co Ltd</b> &middot; Ataqah, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 2 months ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
-</article>
-<article class="job other" data-role="other" data-area="suez" data-text="ehs supervisor  suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/vaadawlodkxf-ehs-supervisor-suez-egypt" target="_blank" rel="noreferrer" dir="auto">EHS Supervisor</a></h3>
-<p class="where"><b>Company not named</b> &middot; Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 22 days ago</span></p>
-<p class="why">title reads as senior or management (&quot;supervisor&quot;)</p>
-</article>
-<article class="job other" data-role="other" data-area="suez" data-text="ehs technician  suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/c7ozwrjfjoaq-ehs-technician-suez-egypt" target="_blank" rel="noreferrer" dir="auto">EHS Technician</a></h3>
-<p class="where"><b>Company not named</b> &middot; Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 23 days ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
-</article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="electrical engineer hayat ain sokhna, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/pivfvjjpugil-electrical-engineer-hayat-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Electrical Engineer</a></h3>
-<p class="where"><b>Hayat</b> &middot; Ain Sokhna, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 1 month ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
-</article>
-<article class="job other" data-role="other" data-area="suez" data-text="electrical power &amp; control technician - suez site logistica ataqah, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/bff229f60u54-electrical-power-control-technician-suez-site-logistica-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Electrical Power &amp; Control Technician - Suez site</a></h3>
-<p class="where"><b>Logistica</b> &middot; Ataqah, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 1 month ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
-</article>
-<article class="job other" data-role="other" data-area="suez" data-text="hr manager senoussi free zone suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/mgheocckaxw0-hr-manager-senoussi-free-zone-suez-egypt" target="_blank" rel="noreferrer" dir="auto">HR Manager</a></h3>
-<p class="where"><b>Senoussi Free zone</b> &middot; Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 1 month ago</span></p>
-<p class="why">title reads as senior or management (&quot;manager&quot;)</p>
-</article>
-<article class="job other" data-role="other" data-area="suez" data-text="hr generalist cscec international facade egypt co ltd ataqah, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/erx6vc6hwdcl-hr-generalist-cscec-international-facade-egypt-co-ltd-suez-egypt" target="_blank" rel="noreferrer" dir="auto">HR generalist</a></h3>
-<p class="where"><b>CSCEC International Facade Egypt Co Ltd</b> &middot; Ataqah, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 2 months ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
-</article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="hse engineer sinoma-cdi ain sokhna, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/lvkue5nlevzp-hse-engineer-sinoma-cdi-suez-egypt" target="_blank" rel="noreferrer" dir="auto">HSE Engineer</a></h3>
-<p class="where"><b>Sinoma-cdi</b> &middot; Ain Sokhna, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 2 months ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
-</article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="mep engineer hayat ain sokhna, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/4sggupd39ta3-mep-engineer-hayat-suez-egypt" target="_blank" rel="noreferrer" dir="auto">MEP Engineer</a></h3>
-<p class="where"><b>Hayat</b> &middot; Ain Sokhna, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 2 months ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
-</article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="mep manager sinoma-cdi ain sokhna, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/apnarv00nbhz-mep-manager-sinoma-cdi-suez-egypt" target="_blank" rel="noreferrer" dir="auto">MEP Manager</a></h3>
-<p class="where"><b>Sinoma-cdi</b> &middot; Ain Sokhna, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 15 days ago</span></p>
-<p class="why">title reads as senior or management (&quot;manager&quot;)</p>
-</article>
-<article class="job other" data-role="other" data-area="suez" data-text="mrp assistant manager savola suez, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/ycj0fubulnmb-mrp-assistant-manager-savola-suez-egypt" target="_blank" rel="noreferrer" dir="auto">MRP Assistant Manager</a></h3>
-<p class="where"><b>SAVOLA</b> &middot; Suez, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 2 months ago</span></p>
-<p class="why">title reads as senior or management (&quot;manager&quot;)</p>
-</article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="mechanical maintenance engineer hayat ain sokhna, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/ns8dvwwrtfmu-mechanical-maintenance-engineer-hayat-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Mechanical Maintenance Engineer</a></h3>
-<p class="where"><b>Hayat</b> &middot; Ain Sokhna, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 1 month ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
-</article>
-<article class="job other" data-role="other" data-area="suez" data-text="ports operations manager- suez ship &amp; c.r.e.w suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/z6wniulcceht-ports-operations-manager-suez-ship-c-r-e-w-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Ports Operations Manager- Suez</a></h3>
-<p class="where"><b>Ship &amp; C.R.E.W</b> &middot; Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 2 months ago</span></p>
-<p class="why">title reads as senior or management (&quot;manager&quot;)</p>
-</article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="process &amp; sugar production manager savola ain sokhna, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/9hjslls8azxk-process-sugar-production-manager-savola-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Process &amp; Sugar Production Manager</a></h3>
-<p class="where"><b>SAVOLA</b> &middot; Ain Sokhna, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 1 month ago</span></p>
-<p class="why">title reads as senior or management (&quot;manager&quot;)</p>
-</article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="quality assurance &amp; food safety manager (ain sokhna) savola ain sokhna, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/gfwh4bpnusxs-quality-assurance-food-safety-manager-ain-sokhna-savola-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Quality Assurance &amp; Food Safety Manager (Ain Sokhna)</a></h3>
-<p class="where"><b>SAVOLA</b> &middot; Ain Sokhna, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 2 months ago</span></p>
-<p class="why">title reads as senior or management (&quot;manager&quot;)</p>
-</article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="quality assurance engineer (steel structure) famsun egypt industry s.a.e ain sokhna, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/mb89hsotohx7-quality-assurance-engineer-steel-structure-famsun-egypt-industry-s-a-e-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Quality Assurance Engineer (Steel Structure)</a></h3>
-<p class="where"><b>FAMSUN Egypt Industry S.A.E</b> &middot; Ain Sokhna, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 1 month ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
-</article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="quality inspection engineer cscec international facade egypt co ltd ain sokhna, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/stzgcpj2kanx-quality-inspection-engineer-cscec-international-facade-egypt-co-ltd-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Quality Inspection Engineer</a></h3>
-<p class="where"><b>CSCEC International Facade Egypt Co Ltd</b> &middot; Ain Sokhna, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 2 months ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
-</article>
-<article class="job other" data-role="other" data-area="suez" data-text="sales representative - alexandria, beheira, matrouh, dakahlia, canal cities elretag cosmetic suez, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/jwkewlnew9fg-sales-representative-alexandria-beheira-matrouh-dakahlia-canal-cities-elretag-cosmetic-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Sales Representative - Alexandria, Beheira, Matrouh, Dakahlia, Canal Cities</a></h3>
-<p class="where"><b>Elretag cosmetic</b> &middot; Suez, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 1 month ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
-</article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="senior civil engineer hayat ain sokhna, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/e2iiikg1rfhk-senior-civil-engineer-hayat-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Senior Civil Engineer</a></h3>
-<p class="where"><b>Hayat</b> &middot; Ain Sokhna, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 17 days ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
-</article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="senior electrical engineer ekc egypt ain sokhna, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/vtphvzcb24i6-senior-electrical-engineer-ekc-egypt-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Senior Electrical Engineer</a></h3>
-<p class="where"><b>EKC Egypt</b> &middot; Ain Sokhna, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 10 days ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
-</article>
-<article class="job other" data-role="other" data-area="suez" data-text="senior quality control engineer saint-gobain suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/jr9ycpdrokqh-senior-quality-control-engineer-saint-gobain-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Senior Quality Control Engineer</a></h3>
-<p class="where"><b>Saint-Gobain</b> &middot; Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 1 month ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
-</article>
-<article class="job other" data-role="other" data-area="suez" data-text="ship supply operations manager senoussi free zone suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/6hzwderlwmjf-ship-supply-operations-manager-senoussi-free-zone-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Ship Supply Operations Manager</a></h3>
-<p class="where"><b>Senoussi Free zone</b> &middot; Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 23 days ago</span></p>
-<p class="why">title reads as senior or management (&quot;manager&quot;)</p>
-</article>
-<article class="job other" data-role="other" data-area="suez" data-text="steel supervisor measuresoft oil and gas services ataqah, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://wuzzuf.net/jobs/p/0trudkvwn5jm-steel-supervisor-measuresoft-oil-and-gas-services-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Steel Supervisor</a></h3>
-<p class="where"><b>Measuresoft oil and gas Services</b> &middot; Ataqah, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 2 months ago</span></p>
-<p class="why">title reads as senior or management (&quot;supervisor&quot;)</p>
-</article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="workshop engineer mcv - obour ain sokhna, suez, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
+<article class="job" data-field="engineering" data-area="sokhna" data-seen="2026-12-12T00:26:18+02:00" data-text="workshop engineer mcv - obour ain sokhna, suez, egypt">
+<div class="top"><span class="chip field">Engineering</span><span class="chip new">New</span></div>
 <h3><a href="https://wuzzuf.net/jobs/p/tghvm81xjkgc-workshop-engineer-mcv-obour-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Workshop Engineer</a></h3>
 <p class="where"><b>MCV - Obour</b> &middot; Ain Sokhna, Suez, Egypt</p>
-<p class="facts"><span>Wuzzuf</span><span>first seen 12 Dec 2026</span><span>posted 1 month ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 1 month ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="accountant dp world ataka-el sokhna, as suways, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/accountant-at-dp-world-4496480930" target="_blank" rel="noreferrer" dir="auto">Accountant</a></h3>
-<p class="where"><b>DP World</b> &middot; Ataka-El Sokhna, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 4 days ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="manufacturing" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="steel supervisor measuresoft oil and gas services ataqah, suez, egypt">
+<div class="top"><span class="chip field">Manufacturing &amp; quality</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/0trudkvwn5jm-steel-supervisor-measuresoft-oil-and-gas-services-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Steel Supervisor</a></h3>
+<p class="where"><b>Measuresoft oil and gas Services</b> &middot; Ataqah, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 2 months ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="elsewhere" data-text="bilingual customer support specialist (english &amp; german) resolv global ismailia, al isma&#x27;iliyah, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/bilingual-customer-support-specialist-english-german-at-resolv-global-4499352893" target="_blank" rel="noreferrer" dir="auto">Bilingual Customer Support Specialist (English &amp; German)</a></h3>
-<p class="where"><b>Resolv Global</b> &middot; Ismailia, Al Isma&#x27;iliyah, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 2 days ago</span></p>
-<p class="why">outside Suez &amp; Ain Sokhna and not remote</p>
+<article class="job" data-field="other" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="ship supply operations manager senoussi free zone suez, egypt">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/6hzwderlwmjf-ship-supply-operations-manager-senoussi-free-zone-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Ship Supply Operations Manager</a></h3>
+<p class="where"><b>Senoussi Free zone</b> &middot; Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 23 days ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="elsewhere" data-text="bilingual customer support specialist (english &amp; korean) resolv global ismailia, al isma&#x27;iliyah, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/bilingual-customer-support-specialist-english-korean-at-resolv-global-4499778196" target="_blank" rel="noreferrer" dir="auto">Bilingual Customer Support Specialist (English &amp; Korean)</a></h3>
-<p class="where"><b>Resolv Global</b> &middot; Ismailia, Al Isma&#x27;iliyah, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 23 hours ago</span></p>
-<p class="why">outside Suez &amp; Ain Sokhna and not remote</p>
+<article class="job" data-field="manufacturing" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="senior quality control engineer saint-gobain suez, egypt">
+<div class="top"><span class="chip field">Manufacturing &amp; quality</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/jr9ycpdrokqh-senior-quality-control-engineer-saint-gobain-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Senior Quality Control Engineer</a></h3>
+<p class="where"><b>Saint-Gobain</b> &middot; Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 1 month ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="ci engineer knauf egypt suez, as suways, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/ci-engineer-at-knauf-egypt-4498481307" target="_blank" rel="noreferrer" dir="auto">CI Engineer</a></h3>
-<p class="where"><b>Knauf Egypt</b> &middot; Suez, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 4 days ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="engineering" data-area="sokhna" data-seen="2026-12-12T00:26:18+02:00" data-text="senior electrical engineer ekc egypt ain sokhna, suez, egypt">
+<div class="top"><span class="chip field">Engineering</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/vtphvzcb24i6-senior-electrical-engineer-ekc-egypt-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Senior Electrical Engineer</a></h3>
+<p class="where"><b>EKC Egypt</b> &middot; Ain Sokhna, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 10 days ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="cleaner إيجيبت تشوان جين نُو للكيماويات مصر - السويس">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021458930.html" target="_blank" rel="noreferrer" dir="auto">Cleaner</a></h3>
-<p class="where"><b>إيجيبت تشوان جين نُو للكيماويات</b> &middot; مصر - السويس</p>
-<p class="facts"><span>Tanqeeb</span><span>first seen 12 Dec 2026</span><span>posted ٢٥ نوفمبر ٢٠٢٦</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="engineering" data-area="sokhna" data-seen="2026-12-12T00:26:18+02:00" data-text="senior civil engineer hayat ain sokhna, suez, egypt">
+<div class="top"><span class="chip field">Engineering</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/e2iiikg1rfhk-senior-civil-engineer-hayat-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Senior Civil Engineer</a></h3>
+<p class="where"><b>Hayat</b> &middot; Ain Sokhna, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 17 days ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="customs clearance specialist sungrow suez, as suways, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/customs-clearance-specialist-at-sungrow-4497785435" target="_blank" rel="noreferrer" dir="auto">Customs Clearance Specialist</a></h3>
-<p class="where"><b>Sungrow</b> &middot; Suez, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 5 days ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="sales" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="sales representative - alexandria, beheira, matrouh, dakahlia, canal cities elretag cosmetic suez, suez, egypt">
+<div class="top"><span class="chip field">Sales &amp; business development</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/jwkewlnew9fg-sales-representative-alexandria-beheira-matrouh-dakahlia-canal-cities-elretag-cosmetic-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Sales Representative - Alexandria, Beheira, Matrouh, Dakahlia, Canal Cities</a></h3>
+<p class="where"><b>Elretag cosmetic</b> &middot; Suez, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 1 month ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="driver (professional license) جوشى مصر لصناعة الفايبر جلاس مصر - السويس">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021314476.html" target="_blank" rel="noreferrer" dir="auto">Driver (Professional License)</a></h3>
-<p class="where"><b>جوشى مصر لصناعة الفايبر جلاس</b> &middot; مصر - السويس</p>
-<p class="facts"><span>Tanqeeb</span><span>first seen 12 Dec 2026</span><span>posted ١٥ أكتوبر ٢٠٢٦</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="manufacturing" data-area="sokhna" data-seen="2026-12-12T00:26:18+02:00" data-text="quality inspection engineer cscec international facade egypt co ltd ain sokhna, suez, egypt">
+<div class="top"><span class="chip field">Manufacturing &amp; quality</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/stzgcpj2kanx-quality-inspection-engineer-cscec-international-facade-egypt-co-ltd-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Quality Inspection Engineer</a></h3>
+<p class="where"><b>CSCEC International Facade Egypt Co Ltd</b> &middot; Ain Sokhna, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 2 months ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="driver (professional license) جوشى مصر لصناعة الفايبر جلاس مصر - السويس">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021315877.html" target="_blank" rel="noreferrer" dir="auto">Driver (Professional License)</a></h3>
-<p class="where"><b>جوشى مصر لصناعة الفايبر جلاس</b> &middot; مصر - السويس</p>
-<p class="facts"><span>Tanqeeb</span><span>first seen 12 Dec 2026</span><span>posted ١٥ أكتوبر ٢٠٢٦</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="manufacturing" data-area="sokhna" data-seen="2026-12-12T00:26:18+02:00" data-text="quality assurance engineer (steel structure) famsun egypt industry s.a.e ain sokhna, suez, egypt">
+<div class="top"><span class="chip field">Manufacturing &amp; quality</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/mb89hsotohx7-quality-assurance-engineer-steel-structure-famsun-egypt-industry-s-a-e-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Quality Assurance Engineer (Steel Structure)</a></h3>
+<p class="where"><b>FAMSUN Egypt Industry S.A.E</b> &middot; Ain Sokhna, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 1 month ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="hr specialist - el sokhna misr technology services ataka-el sokhna, as suways, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/hr-specialist-el-sokhna-at-misr-technology-services-4494171202" target="_blank" rel="noreferrer" dir="auto">HR Specialist - El Sokhna</a></h3>
-<p class="where"><b>Misr Technology Services</b> &middot; Ataka-El Sokhna, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="manufacturing" data-area="sokhna" data-seen="2026-12-12T00:26:18+02:00" data-text="quality assurance &amp; food safety manager (ain sokhna) savola ain sokhna, suez, egypt">
+<div class="top"><span class="chip field">Manufacturing &amp; quality</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/gfwh4bpnusxs-quality-assurance-food-safety-manager-ain-sokhna-savola-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Quality Assurance &amp; Food Safety Manager (Ain Sokhna)</a></h3>
+<p class="where"><b>SAVOLA</b> &middot; Ain Sokhna, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 2 months ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="human resources specialist sungrow suez, as suways, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/human-resources-specialist-at-sungrow-4495615397" target="_blank" rel="noreferrer" dir="auto">Human Resources Specialist</a></h3>
-<p class="where"><b>Sungrow</b> &middot; Suez, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 1 week ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="logistics" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="procurement specialist saint-gobain suez, egypt">
+<div class="top"><span class="chip field">Logistics &amp; supply chain</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/2orvbm2m83ju-procurement-specialist-saint-gobain-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Procurement Specialist</a></h3>
+<p class="where"><b>Saint-Gobain</b> &middot; Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 25 days ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="pharmacy assistant (experienced) صيدلية فايق مصر - السويس">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021450225.html" target="_blank" rel="noreferrer" dir="auto">Pharmacy Assistant (Experienced)</a></h3>
-<p class="where"><b>صيدلية فايق</b> &middot; مصر - السويس</p>
-<p class="facts"><span>Tanqeeb</span><span>first seen 12 Dec 2026</span><span>posted ٢٤ نوفمبر ٢٠٢٦</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="manufacturing" data-area="sokhna" data-seen="2026-12-12T00:26:18+02:00" data-text="process &amp; sugar production manager savola ain sokhna, suez, egypt">
+<div class="top"><span class="chip field">Manufacturing &amp; quality</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/9hjslls8azxk-process-sugar-production-manager-savola-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Process &amp; Sugar Production Manager</a></h3>
+<p class="where"><b>SAVOLA</b> &middot; Ain Sokhna, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 1 month ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="elsewhere" data-text="process engineer _ textile (ismailia) jade textile al isma&#x27;iliyah, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/process-engineer-textile-ismailia-at-jade-textile-4490239143" target="_blank" rel="noreferrer" dir="auto">Process Engineer _ Textile (Ismailia)</a></h3>
-<p class="where"><b>Jade Textile</b> &middot; Al Isma&#x27;iliyah, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 3 weeks ago</span></p>
-<p class="why">outside Suez &amp; Ain Sokhna and not remote</p>
+<article class="job" data-field="other" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="ports operations manager- suez ship &amp; c.r.e.w suez, egypt">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/z6wniulcceht-ports-operations-manager-suez-ship-c-r-e-w-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Ports Operations Manager- Suez</a></h3>
+<p class="where"><b>Ship &amp; C.R.E.W</b> &middot; Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 2 months ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="production engineer (fresh graduates accepted) مصر الوطنية للصلب عتاقة مصر - السويس">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021309569.html" target="_blank" rel="noreferrer" dir="auto">Production Engineer (Fresh Graduates Accepted)</a></h3>
-<p class="where"><b>مصر الوطنية للصلب عتاقة</b> &middot; مصر - السويس</p>
-<p class="facts"><span>Tanqeeb</span><span>first seen 12 Dec 2026</span><span>posted ١٤ أكتوبر ٢٠٢٦</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="engineering" data-area="sokhna" data-seen="2026-12-12T00:26:18+02:00" data-text="mechanical maintenance engineer hayat ain sokhna, suez, egypt">
+<div class="top"><span class="chip field">Engineering</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/ns8dvwwrtfmu-mechanical-maintenance-engineer-hayat-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Mechanical Maintenance Engineer</a></h3>
+<p class="where"><b>Hayat</b> &middot; Ain Sokhna, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 1 month ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="elsewhere" data-text="production planning expert leoni egypt badr city, cairo, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/production-planning-expert-at-leoni-egypt-4486050583" target="_blank" rel="noreferrer" dir="auto">Production Planning Expert</a></h3>
-<p class="where"><b>LEONI EGYPT</b> &middot; Badr City, Cairo, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
-<p class="why">outside Suez &amp; Ain Sokhna and not remote</p>
+<article class="job" data-field="other" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="mrp assistant manager savola suez, suez, egypt">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/ycj0fubulnmb-mrp-assistant-manager-savola-suez-egypt" target="_blank" rel="noreferrer" dir="auto">MRP Assistant Manager</a></h3>
+<p class="where"><b>SAVOLA</b> &middot; Suez, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 2 months ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="elsewhere" data-text="production planning lead specialist leoni egypt badr city, cairo, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/production-planning-lead-specialist-at-leoni-egypt-4486059048" target="_blank" rel="noreferrer" dir="auto">Production Planning Lead Specialist</a></h3>
-<p class="where"><b>LEONI EGYPT</b> &middot; Badr City, Cairo, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
-<p class="why">outside Suez &amp; Ain Sokhna and not remote</p>
+<article class="job" data-field="other" data-area="sokhna" data-seen="2026-12-12T00:26:18+02:00" data-text="mep manager sinoma-cdi ain sokhna, suez, egypt">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/apnarv00nbhz-mep-manager-sinoma-cdi-suez-egypt" target="_blank" rel="noreferrer" dir="auto">MEP Manager</a></h3>
+<p class="where"><b>Sinoma-cdi</b> &middot; Ain Sokhna, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 15 days ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="sales representative driver (professional license) – suez pepsi بيبسيكو مصر - السويس">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021514488.html" target="_blank" rel="noreferrer" dir="auto">Sales Representative Driver (Professional License) – Suez Pepsi</a></h3>
-<p class="where"><b>بيبسيكو</b> &middot; مصر - السويس</p>
-<p class="facts"><span>Tanqeeb</span><span>first seen 12 Dec 2026</span><span>posted الإثنين</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="engineering" data-area="sokhna" data-seen="2026-12-12T00:26:18+02:00" data-text="mep engineer hayat ain sokhna, suez, egypt">
+<div class="top"><span class="chip field">Engineering</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/4sggupd39ta3-mep-engineer-hayat-suez-egypt" target="_blank" rel="noreferrer" dir="auto">MEP Engineer</a></h3>
+<p class="where"><b>Hayat</b> &middot; Ain Sokhna, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 2 months ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="sokhna" data-text="senior production planner (ain sokhna) saint-gobain glass egypt ain sokhna, as suways, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/senior-production-planner-ain-sokhna-at-saint-gobain-glass-egypt-4490102034" target="_blank" rel="noreferrer" dir="auto">Senior Production Planner (Ain Sokhna)</a></h3>
-<p class="where"><b>Saint-Gobain Glass Egypt</b> &middot; Ain Sokhna, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 3 weeks ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="logistics" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="inbound logistics senior manager savola suez, suez, egypt">
+<div class="top"><span class="chip field">Logistics &amp; supply chain</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/lfdqwnyvzkbn-inbound-logistics-senior-manager-savola-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Inbound Logistics Senior Manager</a></h3>
+<p class="where"><b>SAVOLA</b> &middot; Suez, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 1 month ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="site security manager - foreign company ماجنوم للأمن و الحراسة و نقل الأموال مصر - السويس">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021286992.html" target="_blank" rel="noreferrer" dir="auto">Site Security Manager - Foreign Company</a></h3>
-<p class="where"><b>ماجنوم للأمن و الحراسة و نقل الأموال</b> &middot; مصر - السويس</p>
-<p class="facts"><span>Tanqeeb</span><span>first seen 12 Dec 2026</span><span>posted ٤ أكتوبر ٢٠٢٦</span></p>
-<p class="why">title reads as senior or management (&quot;manager&quot;)</p>
+<article class="job" data-field="it" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="it officer  suez, egypt">
+<div class="top"><span class="chip field">IT &amp; software</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/7jk85vl4jk0o-it-officer-suez-egypt" target="_blank" rel="noreferrer" dir="auto">IT Officer</a></h3>
+<p class="where"><b>Company not named</b> &middot; Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 2 months ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="welder إيجيبت تشوان جين نُو للكيماويات مصر - السويس">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021507162.html" target="_blank" rel="noreferrer" dir="auto">Welder</a></h3>
-<p class="where"><b>إيجيبت تشوان جين نُو للكيماويات</b> &middot; مصر - السويس</p>
-<p class="facts"><span>Tanqeeb</span><span>first seen 12 Dec 2026</span><span>posted الأحد</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="it" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="it engineer jushi egypt for fiberglass industry s.a.e suez, egypt">
+<div class="top"><span class="chip field">IT &amp; software</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/sghayodyovkb-it-engineer-jushi-egypt-for-fiberglass-industry-s-a-e-suez-egypt" target="_blank" rel="noreferrer" dir="auto">IT Engineer</a></h3>
+<p class="where"><b>Jushi Egypt for fiberglass industry S.A.E</b> &middot; Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 1 month ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="workforce planner (sokhna plant) holcim egypt suez, as suways, egypt">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://eg.linkedin.com/jobs/view/workforce-planner-sokhna-plant-at-holcim-egypt-4497130532" target="_blank" rel="noreferrer" dir="auto">Workforce Planner (Sokhna Plant)</a></h3>
-<p class="where"><b>Holcim Egypt</b> &middot; Suez, As Suways, Egypt</p>
-<p class="facts"><span>LinkedIn</span><span>first seen 12 Dec 2026</span><span>posted 2 days ago</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="engineering" data-area="sokhna" data-seen="2026-12-12T00:26:18+02:00" data-text="hse engineer sinoma-cdi ain sokhna, suez, egypt">
+<div class="top"><span class="chip field">Engineering</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/lvkue5nlevzp-hse-engineer-sinoma-cdi-suez-egypt" target="_blank" rel="noreferrer" dir="auto">HSE Engineer</a></h3>
+<p class="where"><b>Sinoma-cdi</b> &middot; Ain Sokhna, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 2 months ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="إعلان وزارة التربية والتعليم عن وظيفة معلم حصة رياضيات بمحافظة السويس وزارة التربية والتعليم مصر - السويس">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021415570.html" target="_blank" rel="noreferrer" dir="auto">إعلان وزارة التربية والتعليم عن وظيفة معلم حصة رياضيات بمحافظة السويس</a></h3>
-<p class="where"><b>وزارة التربية والتعليم</b> &middot; مصر - السويس</p>
-<p class="facts"><span>Tanqeeb</span><span>first seen 12 Dec 2026</span><span>posted ١٦ نوفمبر ٢٠٢٦</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="hr" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="hr generalist cscec international facade egypt co ltd ataqah, suez, egypt">
+<div class="top"><span class="chip field">HR &amp; recruitment</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/erx6vc6hwdcl-hr-generalist-cscec-international-facade-egypt-co-ltd-suez-egypt" target="_blank" rel="noreferrer" dir="auto">HR generalist</a></h3>
+<p class="where"><b>CSCEC International Facade Egypt Co Ltd</b> &middot; Ataqah, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 2 months ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="إعلان وزارة التربية والتعليم عن وظيفة معلم حصة لغة إنجليزية بمحافظة السويس وزارة التربية والتعليم مصر - السويس">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021415217.html" target="_blank" rel="noreferrer" dir="auto">إعلان وزارة التربية والتعليم عن وظيفة معلم حصة لغة إنجليزية بمحافظة السويس</a></h3>
-<p class="where"><b>وزارة التربية والتعليم</b> &middot; مصر - السويس</p>
-<p class="facts"><span>Tanqeeb</span><span>first seen 12 Dec 2026</span><span>posted ١٦ نوفمبر ٢٠٢٦</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="hr" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="hr manager senoussi free zone suez, egypt">
+<div class="top"><span class="chip field">HR &amp; recruitment</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/mgheocckaxw0-hr-manager-senoussi-free-zone-suez-egypt" target="_blank" rel="noreferrer" dir="auto">HR Manager</a></h3>
+<p class="where"><b>Senoussi Free zone</b> &middot; Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 1 month ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="إعلان وزارة التربية والتعليم عن وظيفة معلم حصة مادة العلوم بمحافظة السويس وزارة التربية والتعليم مصر - السويس">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
-<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021414541.html" target="_blank" rel="noreferrer" dir="auto">إعلان وزارة التربية والتعليم عن وظيفة معلم حصة مادة العلوم بمحافظة السويس</a></h3>
-<p class="where"><b>وزارة التربية والتعليم</b> &middot; مصر - السويس</p>
-<p class="facts"><span>Tanqeeb</span><span>first seen 12 Dec 2026</span><span>posted ١٦ نوفمبر ٢٠٢٦</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<article class="job" data-field="manufacturing" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="electrical power &amp; control technician - suez site logistica ataqah, suez, egypt">
+<div class="top"><span class="chip field">Manufacturing &amp; quality</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/bff229f60u54-electrical-power-control-technician-suez-site-logistica-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Electrical Power &amp; Control Technician - Suez site</a></h3>
+<p class="where"><b>Logistica</b> &middot; Ataqah, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 1 month ago</span></p>
 </article>
-<article class="job other" data-role="other" data-area="suez" data-text="إعلان وزارة التربية والتعليم عن وظيفة معلم حصة مادة اللغة العربية بمحافظة السويس وزارة التربية والتعليم مصر - السويس">
-<div class="top"><span class="chip other">Outside the target roles</span><span class="chip new">New</span></div>
+<article class="job" data-field="engineering" data-area="sokhna" data-seen="2026-12-12T00:26:18+02:00" data-text="electrical engineer hayat ain sokhna, suez, egypt">
+<div class="top"><span class="chip field">Engineering</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/pivfvjjpugil-electrical-engineer-hayat-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Electrical Engineer</a></h3>
+<p class="where"><b>Hayat</b> &middot; Ain Sokhna, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 1 month ago</span></p>
+</article>
+<article class="job" data-field="manufacturing" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="ehs technician  suez, egypt">
+<div class="top"><span class="chip field">Manufacturing &amp; quality</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/c7ozwrjfjoaq-ehs-technician-suez-egypt" target="_blank" rel="noreferrer" dir="auto">EHS Technician</a></h3>
+<p class="where"><b>Company not named</b> &middot; Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 23 days ago</span></p>
+</article>
+<article class="job" data-field="other" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="ehs supervisor  suez, egypt">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/vaadawlodkxf-ehs-supervisor-suez-egypt" target="_blank" rel="noreferrer" dir="auto">EHS Supervisor</a></h3>
+<p class="where"><b>Company not named</b> &middot; Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 22 days ago</span></p>
+</article>
+<article class="job" data-field="logistics" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="driver cscec international facade egypt co ltd ataqah, suez, egypt">
+<div class="top"><span class="chip field">Logistics &amp; supply chain</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/u6stc9tlkeo5-driver-cscec-international-facade-egypt-co-ltd-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Driver</a></h3>
+<p class="where"><b>CSCEC International Facade Egypt Co Ltd</b> &middot; Ataqah, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 2 months ago</span></p>
+</article>
+<article class="job" data-field="other" data-area="sokhna" data-seen="2026-12-12T00:26:18+02:00" data-text="distributed control system automation manager savola ain sokhna, suez, egypt">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/p8902ipjmqdg-distributed-control-system-automation-manager-savola-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Distributed Control System Automation Manager</a></h3>
+<p class="where"><b>SAVOLA</b> &middot; Ain Sokhna, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 2 months ago</span></p>
+</article>
+<article class="job" data-field="logistics" data-area="sokhna" data-seen="2026-12-12T00:26:18+02:00" data-text="customs declaration and documentation specialist ruian ain sokhna, suez, egypt">
+<div class="top"><span class="chip field">Logistics &amp; supply chain</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/elaakjttlli9-customs-declaration-and-documentation-specialist-ruian-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Customs Declaration and Documentation Specialist</a></h3>
+<p class="where"><b>ruian</b> &middot; Ain Sokhna, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 1 month ago</span></p>
+</article>
+<article class="job" data-field="translation" data-area="sokhna" data-seen="2026-12-12T00:26:18+02:00" data-text="chinese translator cscec international facade egypt co ltd ain sokhna, suez, egypt">
+<div class="top"><span class="chip field">Translation &amp; languages</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/rcgh7yazzeab-chinese-translator-cscec-international-facade-egypt-co-ltd-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Chinese Translator</a></h3>
+<p class="where"><b>CSCEC International Facade Egypt Co Ltd</b> &middot; Ain Sokhna, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 2 months ago</span></p>
+</article>
+<article class="job" data-field="engineering" data-area="sokhna" data-seen="2026-12-12T00:26:18+02:00" data-text="chief civil engineer sinoma-cdi ain sokhna, suez, egypt">
+<div class="top"><span class="chip field">Engineering</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/ultcbcodmskv-chief-civil-engineer-sinoma-cdi-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Chief Civil Engineer</a></h3>
+<p class="where"><b>Sinoma-cdi</b> &middot; Ain Sokhna, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 2 months ago</span></p>
+</article>
+<article class="job" data-field="finance" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="chief accountant  suez, suez, egypt">
+<div class="top"><span class="chip field">Accounting &amp; finance</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/owqsd0lunz4e-chief-accountant-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Chief Accountant</a></h3>
+<p class="where"><b>Company not named</b> &middot; Suez, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 17 days ago</span></p>
+</article>
+<article class="job" data-field="other" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="center manager - kidzground - suez innovvette for education suez, suez, egypt">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/wdra7rclr0fw-center-manager-kidzground-suez-innovvette-for-education-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Center Manager - KidzGround - Suez</a></h3>
+<p class="where"><b>Innovvette for Education</b> &middot; Suez, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 2 months ago</span></p>
+</article>
+<article class="job" data-field="finance" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="banks reconciliation sr. accountant kandil glass suez, suez, egypt">
+<div class="top"><span class="chip field">Accounting &amp; finance</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/p2rpr7q2ugea-banks-reconciliation-sr-accountant-kandil-glass-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Banks Reconciliation Sr. Accountant</a></h3>
+<p class="where"><b>Kandil Glass</b> &middot; Suez, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 17 days ago</span></p>
+</article>
+<article class="job" data-field="admin" data-area="sokhna" data-seen="2026-12-12T00:26:18+02:00" data-text="administrative assistant &amp; translator (arabic–chinese) cscec international facade egypt co ltd ain sokhna, suez, egypt">
+<div class="top"><span class="chip field">Admin &amp; office</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/dbdck5cbpdmv-administrative-assistant-translator-arabic-chinese-cscec-international-facade-egypt-co-ltd-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Administrative Assistant &amp; Translator (Arabic–Chinese)</a></h3>
+<p class="where"><b>CSCEC International Facade Egypt Co Ltd</b> &middot; Ain Sokhna, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 2 months ago</span></p>
+</article>
+<article class="job" data-field="finance" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="accounts receivables lead kandil glass ataqah, suez, egypt">
+<div class="top"><span class="chip field">Accounting &amp; finance</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/04ayxhlxbbxu-accounts-receivables-lead-kandil-glass-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Accounts Receivables Lead</a></h3>
+<p class="where"><b>Kandil Glass</b> &middot; Ataqah, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 2 months ago</span></p>
+</article>
+<article class="job" data-field="finance" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="accounts payable lead kandil glass suez, suez, egypt">
+<div class="top"><span class="chip field">Accounting &amp; finance</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/veiw9minlggy-accounts-payable-lead-kandil-glass-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Accounts Payable Lead</a></h3>
+<p class="where"><b>Kandil Glass</b> &middot; Suez, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 17 days ago</span></p>
+</article>
+<article class="job" data-field="finance" data-area="suez" data-seen="2026-12-12T00:26:18+02:00" data-text="accounting manager mhi suez, egypt">
+<div class="top"><span class="chip field">Accounting &amp; finance</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/hkq8rxxfinf2-accounting-manager-mhi-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Accounting Manager</a></h3>
+<p class="where"><b>MHI</b> &middot; Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 2 months ago</span></p>
+</article>
+<article class="job" data-field="finance" data-area="sokhna" data-seen="2026-12-12T00:26:18+02:00" data-text="accountant cscec international facade egypt co ltd ain sokhna, suez, egypt">
+<div class="top"><span class="chip field">Accounting &amp; finance</span><span class="chip new">New</span></div>
+<h3><a href="https://wuzzuf.net/jobs/p/e4lasv4oi1ex-accountant-cscec-international-facade-egypt-co-ltd-suez-egypt" target="_blank" rel="noreferrer" dir="auto">Accountant</a></h3>
+<p class="where"><b>CSCEC International Facade Egypt Co Ltd</b> &middot; Ain Sokhna, Suez, Egypt</p>
+<p class="facts"><span>Wuzzuf</span><span>added 12 Dec 2026</span><span>posted 2 months ago</span></p>
+</article>
+<article class="job" data-field="other" data-area="suez" data-seen="2026-12-12T00:25:23+02:00" data-text="إعلان وزارة التربية والتعليم عن وظيفة معلم حصة مادة اللغة العربية بمحافظة السويس وزارة التربية والتعليم مصر - السويس">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
 <h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021414469.html" target="_blank" rel="noreferrer" dir="auto">إعلان وزارة التربية والتعليم عن وظيفة معلم حصة مادة اللغة العربية بمحافظة السويس</a></h3>
 <p class="where"><b>وزارة التربية والتعليم</b> &middot; مصر - السويس</p>
-<p class="facts"><span>Tanqeeb</span><span>first seen 12 Dec 2026</span><span>posted ١٦ نوفمبر ٢٠٢٦</span></p>
-<p class="why">not IT, data or an adjacent role</p>
+<p class="facts"><span>Tanqeeb</span><span>added 12 Dec 2026</span><span>posted ١٦ نوفمبر ٢٠٢٦</span></p>
 </article>
-</details>
-</div>
-<div data-block>
-<h2 class="section"><span>Boards swept</span><em>this run</em></h2>
-<div class="sources">
-<div class="source"><span><b>Wuzzuf</b><span class="count">0 listings</span></span><span class="state blocked">blocked</span><p class="detail">wuzzuf.net answered 403 with a block or bot-check page</p></div>
-<div class="source"><span><b>LinkedIn</b><span class="count">10 listings</span></span><span class="state blocked">blocked</span><p class="detail">www.linkedin.com answered 429 with a block or bot-check page</p></div>
-<div class="source"><span><b>Tanqeeb</b><span class="count">13 listings</span></span><span class="state ok">ok</span></div>
-<div class="source"><span><b>Indeed</b><span class="count">0 listings</span></span><span class="state blocked">blocked</span><p class="detail">eg.indeed.com answered 403 with a block or bot-check page (Indeed blocks scripted requests)</p></div>
-</div>
-</div>
-<footer>Swept every morning by a scheduled build &middot; history in <code>data/jobs.db</code> &middot; fit rules in <code>config.json</code></footer>
+<article class="job" data-field="other" data-area="suez" data-seen="2026-12-12T00:25:23+02:00" data-text="إعلان وزارة التربية والتعليم عن وظيفة معلم حصة مادة العلوم بمحافظة السويس وزارة التربية والتعليم مصر - السويس">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021414541.html" target="_blank" rel="noreferrer" dir="auto">إعلان وزارة التربية والتعليم عن وظيفة معلم حصة مادة العلوم بمحافظة السويس</a></h3>
+<p class="where"><b>وزارة التربية والتعليم</b> &middot; مصر - السويس</p>
+<p class="facts"><span>Tanqeeb</span><span>added 12 Dec 2026</span><span>posted ١٦ نوفمبر ٢٠٢٦</span></p>
+</article>
+<article class="job" data-field="other" data-area="suez" data-seen="2026-12-12T00:25:23+02:00" data-text="إعلان وزارة التربية والتعليم عن وظيفة معلم حصة لغة إنجليزية بمحافظة السويس وزارة التربية والتعليم مصر - السويس">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021415217.html" target="_blank" rel="noreferrer" dir="auto">إعلان وزارة التربية والتعليم عن وظيفة معلم حصة لغة إنجليزية بمحافظة السويس</a></h3>
+<p class="where"><b>وزارة التربية والتعليم</b> &middot; مصر - السويس</p>
+<p class="facts"><span>Tanqeeb</span><span>added 12 Dec 2026</span><span>posted ١٦ نوفمبر ٢٠٢٦</span></p>
+</article>
+<article class="job" data-field="other" data-area="suez" data-seen="2026-12-12T00:25:23+02:00" data-text="إعلان وزارة التربية والتعليم عن وظيفة معلم حصة رياضيات بمحافظة السويس وزارة التربية والتعليم مصر - السويس">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021415570.html" target="_blank" rel="noreferrer" dir="auto">إعلان وزارة التربية والتعليم عن وظيفة معلم حصة رياضيات بمحافظة السويس</a></h3>
+<p class="where"><b>وزارة التربية والتعليم</b> &middot; مصر - السويس</p>
+<p class="facts"><span>Tanqeeb</span><span>added 12 Dec 2026</span><span>posted ١٦ نوفمبر ٢٠٢٦</span></p>
+</article>
+<article class="job" data-field="other" data-area="suez" data-seen="2026-12-12T00:25:23+02:00" data-text="workforce planner (sokhna plant) holcim egypt suez, as suways, egypt">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/workforce-planner-sokhna-plant-at-holcim-egypt-4497130532" target="_blank" rel="noreferrer" dir="auto">Workforce Planner (Sokhna Plant)</a></h3>
+<p class="where"><b>Holcim Egypt</b> &middot; Suez, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 2 days ago</span></p>
+</article>
+<article class="job" data-field="other" data-area="suez" data-seen="2026-12-12T00:25:23+02:00" data-text="welder إيجيبت تشوان جين نُو للكيماويات مصر - السويس">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021507162.html" target="_blank" rel="noreferrer" dir="auto">Welder</a></h3>
+<p class="where"><b>إيجيبت تشوان جين نُو للكيماويات</b> &middot; مصر - السويس</p>
+<p class="facts"><span>Tanqeeb</span><span>added 12 Dec 2026</span><span>posted الأحد</span></p>
+</article>
+<article class="job" data-field="other" data-area="suez" data-seen="2026-12-12T00:25:23+02:00" data-text="site security manager - foreign company ماجنوم للأمن و الحراسة و نقل الأموال مصر - السويس">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021286992.html" target="_blank" rel="noreferrer" dir="auto">Site Security Manager - Foreign Company</a></h3>
+<p class="where"><b>ماجنوم للأمن و الحراسة و نقل الأموال</b> &middot; مصر - السويس</p>
+<p class="facts"><span>Tanqeeb</span><span>added 12 Dec 2026</span><span>posted ٤ أكتوبر ٢٠٢٦</span></p>
+</article>
+<article class="job" data-field="manufacturing" data-area="sokhna" data-seen="2026-12-12T00:25:23+02:00" data-text="senior production planner (ain sokhna) saint-gobain glass egypt ain sokhna, as suways, egypt">
+<div class="top"><span class="chip field">Manufacturing &amp; quality</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/senior-production-planner-ain-sokhna-at-saint-gobain-glass-egypt-4490102034" target="_blank" rel="noreferrer" dir="auto">Senior Production Planner (Ain Sokhna)</a></h3>
+<p class="where"><b>Saint-Gobain Glass Egypt</b> &middot; Ain Sokhna, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 3 weeks ago</span></p>
+</article>
+<article class="job" data-field="sales" data-area="suez" data-seen="2026-12-12T00:25:23+02:00" data-text="sales representative driver (professional license) – suez pepsi بيبسيكو مصر - السويس">
+<div class="top"><span class="chip field">Sales &amp; business development</span><span class="chip new">New</span></div>
+<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021514488.html" target="_blank" rel="noreferrer" dir="auto">Sales Representative Driver (Professional License) – Suez Pepsi</a></h3>
+<p class="where"><b>بيبسيكو</b> &middot; مصر - السويس</p>
+<p class="facts"><span>Tanqeeb</span><span>added 12 Dec 2026</span><span>posted الإثنين</span></p>
+</article>
+<article class="job" data-field="manufacturing" data-area="elsewhere" data-seen="2026-12-12T00:25:23+02:00" data-text="production planning lead specialist leoni egypt badr city, cairo, egypt">
+<div class="top"><span class="chip field">Manufacturing &amp; quality</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/production-planning-lead-specialist-at-leoni-egypt-4486059048" target="_blank" rel="noreferrer" dir="auto">Production Planning Lead Specialist</a></h3>
+<p class="where"><b>LEONI EGYPT</b> &middot; Badr City, Cairo, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
+</article>
+<article class="job" data-field="manufacturing" data-area="elsewhere" data-seen="2026-12-12T00:25:23+02:00" data-text="production planning expert leoni egypt badr city, cairo, egypt">
+<div class="top"><span class="chip field">Manufacturing &amp; quality</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/production-planning-expert-at-leoni-egypt-4486050583" target="_blank" rel="noreferrer" dir="auto">Production Planning Expert</a></h3>
+<p class="where"><b>LEONI EGYPT</b> &middot; Badr City, Cairo, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
+</article>
+<article class="job" data-field="manufacturing" data-area="suez" data-seen="2026-12-12T00:25:23+02:00" data-text="production engineer (fresh graduates accepted) مصر الوطنية للصلب عتاقة مصر - السويس">
+<div class="top"><span class="chip field">Manufacturing &amp; quality</span><span class="chip new">New</span></div>
+<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021309569.html" target="_blank" rel="noreferrer" dir="auto">Production Engineer (Fresh Graduates Accepted)</a></h3>
+<p class="where"><b>مصر الوطنية للصلب عتاقة</b> &middot; مصر - السويس</p>
+<p class="facts"><span>Tanqeeb</span><span>added 12 Dec 2026</span><span>posted ١٤ أكتوبر ٢٠٢٦</span></p>
+</article>
+<article class="job" data-field="logistics" data-area="elsewhere" data-seen="2026-12-12T00:25:23+02:00" data-text="procurement productivity leader schneider electric qesm badr, cairo, egypt">
+<div class="top"><span class="chip field">Logistics &amp; supply chain</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/procurement-productivity-leader-at-schneider-electric-4472548255" target="_blank" rel="noreferrer" dir="auto">Procurement Productivity Leader</a></h3>
+<p class="where"><b>Schneider Electric</b> &middot; Qesm Badr, Cairo, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 1 week ago</span></p>
+</article>
+<article class="job" data-field="logistics" data-area="elsewhere" data-seen="2026-12-12T00:25:23+02:00" data-text="procurement management expert leoni egypt badr city, cairo, egypt">
+<div class="top"><span class="chip field">Logistics &amp; supply chain</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/procurement-management-expert-at-leoni-egypt-4486053234" target="_blank" rel="noreferrer" dir="auto">Procurement Management Expert</a></h3>
+<p class="where"><b>LEONI EGYPT</b> &middot; Badr City, Cairo, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
+</article>
+<article class="job" data-field="engineering" data-area="elsewhere" data-seen="2026-12-12T00:25:23+02:00" data-text="process engineer _ textile (ismailia) jade textile al isma&#x27;iliyah, egypt">
+<div class="top"><span class="chip field">Engineering</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/process-engineer-textile-ismailia-at-jade-textile-4490239143" target="_blank" rel="noreferrer" dir="auto">Process Engineer _ Textile (Ismailia)</a></h3>
+<p class="where"><b>Jade Textile</b> &middot; Al Isma&#x27;iliyah, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 3 weeks ago</span></p>
+</article>
+<article class="job" data-field="healthcare" data-area="suez" data-seen="2026-12-12T00:25:23+02:00" data-text="pharmacy assistant (experienced) صيدلية فايق مصر - السويس">
+<div class="top"><span class="chip field">Healthcare</span><span class="chip new">New</span></div>
+<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021450225.html" target="_blank" rel="noreferrer" dir="auto">Pharmacy Assistant (Experienced)</a></h3>
+<p class="where"><b>صيدلية فايق</b> &middot; مصر - السويس</p>
+<p class="facts"><span>Tanqeeb</span><span>added 12 Dec 2026</span><span>posted ٢٤ نوفمبر ٢٠٢٦</span></p>
+</article>
+<article class="job" data-field="logistics" data-area="elsewhere" data-seen="2026-12-12T00:25:23+02:00" data-text="material flow planning &amp; warehouse engineer team leader leoni egypt badr city, cairo, egypt">
+<div class="top"><span class="chip field">Logistics &amp; supply chain</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/material-flow-planning-warehouse-engineer-team-leader-at-leoni-egypt-4496911133" target="_blank" rel="noreferrer" dir="auto">Material Flow Planning &amp; Warehouse Engineer Team Leader</a></h3>
+<p class="where"><b>LEONI EGYPT</b> &middot; Badr City, Cairo, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 1 week ago</span></p>
+</article>
+<article class="job" data-field="hr" data-area="suez" data-seen="2026-12-12T00:25:23+02:00" data-text="human resources specialist sungrow suez, as suways, egypt">
+<div class="top"><span class="chip field">HR &amp; recruitment</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/human-resources-specialist-at-sungrow-4495615397" target="_blank" rel="noreferrer" dir="auto">Human Resources Specialist</a></h3>
+<p class="where"><b>Sungrow</b> &middot; Suez, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 1 week ago</span></p>
+</article>
+<article class="job" data-field="hr" data-area="sokhna" data-seen="2026-12-12T00:25:23+02:00" data-text="hr specialist - el sokhna misr technology services ataka-el sokhna, as suways, egypt">
+<div class="top"><span class="chip field">HR &amp; recruitment</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/hr-specialist-el-sokhna-at-misr-technology-services-4494171202" target="_blank" rel="noreferrer" dir="auto">HR Specialist - El Sokhna</a></h3>
+<p class="where"><b>Misr Technology Services</b> &middot; Ataka-El Sokhna, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 2 weeks ago</span></p>
+</article>
+<article class="job" data-field="admin" data-area="sokhna" data-seen="2026-12-12T00:25:23+02:00" data-text="hr site admin manpower egypt ain sokhna, as suways, egypt">
+<div class="top"><span class="chip field">Admin &amp; office</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/hr-site-admin-at-manpower-egypt-4489757390" target="_blank" rel="noreferrer" dir="auto">HR Site Admin</a></h3>
+<p class="where"><b>Manpower Egypt</b> &middot; Ain Sokhna, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 3 weeks ago</span></p>
+</article>
+<article class="job" data-field="finance" data-area="suez" data-seen="2026-12-12T00:25:23+02:00" data-text="financial planning sr. analyst holcim suez, as suways, egypt">
+<div class="top"><span class="chip field">Accounting &amp; finance</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/financial-planning-sr-analyst-at-holcim-4491401865" target="_blank" rel="noreferrer" dir="auto">Financial Planning Sr. Analyst</a></h3>
+<p class="where"><b>Holcim</b> &middot; Suez, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 3 weeks ago</span></p>
+</article>
+<article class="job" data-field="logistics" data-area="elsewhere" data-seen="2026-12-12T00:25:23+02:00" data-text="export sales coordinator sika badr city, cairo, egypt">
+<div class="top"><span class="chip field">Logistics &amp; supply chain</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/export-sales-coordinator-at-sika-4490860714" target="_blank" rel="noreferrer" dir="auto">EXPORT SALES COORDINATOR</a></h3>
+<p class="where"><b>Sika</b> &middot; Badr City, Cairo, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 1 week ago</span></p>
+</article>
+<article class="job" data-field="logistics" data-area="suez" data-seen="2026-12-12T00:25:23+02:00" data-text="driver (professional license) جوشى مصر لصناعة الفايبر جلاس مصر - السويس">
+<div class="top"><span class="chip field">Logistics &amp; supply chain</span><span class="chip new">New</span></div>
+<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021314476.html" target="_blank" rel="noreferrer" dir="auto">Driver (Professional License)</a></h3>
+<p class="where"><b>جوشى مصر لصناعة الفايبر جلاس</b> &middot; مصر - السويس</p>
+<p class="facts"><span>Tanqeeb</span><span>added 12 Dec 2026</span><span>posted ١٥ أكتوبر ٢٠٢٦</span></p>
+</article>
+<article class="job" data-field="logistics" data-area="suez" data-seen="2026-12-12T00:25:23+02:00" data-text="driver (professional license) جوشى مصر لصناعة الفايبر جلاس مصر - السويس">
+<div class="top"><span class="chip field">Logistics &amp; supply chain</span><span class="chip new">New</span></div>
+<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021315877.html" target="_blank" rel="noreferrer" dir="auto">Driver (Professional License)</a></h3>
+<p class="where"><b>جوشى مصر لصناعة الفايبر جلاس</b> &middot; مصر - السويس</p>
+<p class="facts"><span>Tanqeeb</span><span>added 12 Dec 2026</span><span>posted ١٥ أكتوبر ٢٠٢٦</span></p>
+</article>
+<article class="job" data-field="logistics" data-area="suez" data-seen="2026-12-12T00:25:23+02:00" data-text="customs clearance specialist sungrow suez, as suways, egypt">
+<div class="top"><span class="chip field">Logistics &amp; supply chain</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/customs-clearance-specialist-at-sungrow-4497785435" target="_blank" rel="noreferrer" dir="auto">Customs Clearance Specialist</a></h3>
+<p class="where"><b>Sungrow</b> &middot; Suez, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 5 days ago</span></p>
+</article>
+<article class="job" data-field="other" data-area="sokhna" data-seen="2026-12-12T00:25:23+02:00" data-text="corporate operations officer emirates nbd egypt ain sokhna, as suways, egypt">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/corporate-operations-officer-at-emirates-nbd-egypt-4498410675" target="_blank" rel="noreferrer" dir="auto">Corporate Operations Officer</a></h3>
+<p class="where"><b>Emirates NBD Egypt</b> &middot; Ain Sokhna, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 4 days ago</span></p>
+</article>
+<article class="job" data-field="other" data-area="suez" data-seen="2026-12-12T00:25:23+02:00" data-text="cleaner إيجيبت تشوان جين نُو للكيماويات مصر - السويس">
+<div class="top"><span class="chip field">Other roles</span><span class="chip new">New</span></div>
+<h3><a href="https://egypt.tanqeeb.com/ar/jobs-in-egypt/all/jobs/021458930.html" target="_blank" rel="noreferrer" dir="auto">Cleaner</a></h3>
+<p class="where"><b>إيجيبت تشوان جين نُو للكيماويات</b> &middot; مصر - السويس</p>
+<p class="facts"><span>Tanqeeb</span><span>added 12 Dec 2026</span><span>posted ٢٥ نوفمبر ٢٠٢٦</span></p>
+</article>
+<article class="job" data-field="engineering" data-area="suez" data-seen="2026-12-12T00:25:23+02:00" data-text="ci engineer knauf egypt suez, as suways, egypt">
+<div class="top"><span class="chip field">Engineering</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/ci-engineer-at-knauf-egypt-4498481307" target="_blank" rel="noreferrer" dir="auto">CI Engineer</a></h3>
+<p class="where"><b>Knauf Egypt</b> &middot; Suez, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 4 days ago</span></p>
+</article>
+<article class="job" data-field="customer" data-area="elsewhere" data-seen="2026-12-12T00:25:23+02:00" data-text="bilingual customer support specialist (english &amp; korean) resolv global ismailia, al isma&#x27;iliyah, egypt">
+<div class="top"><span class="chip field">Customer service</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/bilingual-customer-support-specialist-english-korean-at-resolv-global-4499778196" target="_blank" rel="noreferrer" dir="auto">Bilingual Customer Support Specialist (English &amp; Korean)</a></h3>
+<p class="where"><b>Resolv Global</b> &middot; Ismailia, Al Isma&#x27;iliyah, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 23 hours ago</span></p>
+</article>
+<article class="job" data-field="customer" data-area="elsewhere" data-seen="2026-12-12T00:25:23+02:00" data-text="bilingual customer support specialist (english &amp; german) resolv global ismailia, al isma&#x27;iliyah, egypt">
+<div class="top"><span class="chip field">Customer service</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/bilingual-customer-support-specialist-english-german-at-resolv-global-4499352893" target="_blank" rel="noreferrer" dir="auto">Bilingual Customer Support Specialist (English &amp; German)</a></h3>
+<p class="where"><b>Resolv Global</b> &middot; Ismailia, Al Isma&#x27;iliyah, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 2 days ago</span></p>
+</article>
+<article class="job" data-field="finance" data-area="sokhna" data-seen="2026-12-12T00:25:23+02:00" data-text="accountant dp world ataka-el sokhna, as suways, egypt">
+<div class="top"><span class="chip field">Accounting &amp; finance</span><span class="chip new">New</span></div>
+<h3><a href="https://eg.linkedin.com/jobs/view/accountant-at-dp-world-4496480930" target="_blank" rel="noreferrer" dir="auto">Accountant</a></h3>
+<p class="where"><b>DP World</b> &middot; Ataka-El Sokhna, As Suways, Egypt</p>
+<p class="facts"><span>LinkedIn</span><span>added 12 Dec 2026</span><span>posted 4 days ago</span></p>
+</article>
+<footer>Swept every morning by a scheduled build &middot; your field and area stay in this browser</footer>
 </main>
 <script>
 (function () {
+  var KEY = 'jobradar.profile.v1';
   var cards = [].slice.call(document.querySelectorAll('article.job'));
   if (!cards.length) { return; }
   var box = document.getElementById('q');
   var counter = document.getElementById('count');
   var none = document.getElementById('none');
-  var state = {area: 'all', role: 'all'};
+  var setup = document.getElementById('setup');
+  var who = document.getElementById('who');
+  var whoText = document.getElementById('who-text');
+  var go = document.getElementById('setup-go');
+  var skip = document.getElementById('setup-skip');
+  var change = document.getElementById('who-change');
+  var state = { field: 'all', area: 'all' };
   var total = cards.length;
 
+  function read() {
+    try { return JSON.parse(window.localStorage.getItem(KEY) || 'null'); } catch (e) { return null; }
+  }
+  function write(profile) {
+    try { window.localStorage.setItem(KEY, JSON.stringify(profile)); } catch (e) {}
+  }
+  function nameOf(group, value) {
+    var button = document.querySelector('.chipbtn[data-group="' + group + '"][data-value="' + value + '"]');
+    return button ? button.getAttribute('data-name') : value;
+  }
+  function paint() {
+    var buttons = document.querySelectorAll('.chipbtn');
+    for (var i = 0; i < buttons.length; i += 1) {
+      var group = buttons[i].getAttribute('data-group');
+      buttons[i].classList.toggle('on', buttons[i].getAttribute('data-value') === state[group]);
+    }
+  }
   function apply() {
     var term = (box.value || '').trim().toLowerCase();
     var shown = 0;
     cards.forEach(function (card) {
-      var ok = (state.area === 'all' || card.getAttribute('data-area') === state.area) &&
-               (state.role === 'all' || card.getAttribute('data-role') === state.role) &&
+      var ok = (state.field === 'all' || card.getAttribute('data-field') === state.field) &&
+               (state.area === 'all' || card.getAttribute('data-area') === state.area) &&
                (!term || card.getAttribute('data-text').indexOf(term) !== -1);
       card.hidden = !ok;
       if (ok) { shown += 1; }
     });
     counter.textContent = shown + ' of ' + total + (total === 1 ? ' role' : ' roles');
     none.hidden = shown !== 0;
-    var blocks = document.querySelectorAll('[data-block]');
-    for (var i = 0; i < blocks.length; i += 1) {
-      blocks[i].hidden = blocks[i].querySelectorAll('article.job:not([hidden])').length === 0;
-    }
+  }
+  function summary() {
+    if (state.field === 'all' && state.area === 'all') { return ''; }
+    var what = state.field === 'all' ? 'All fields' : nameOf('field', state.field);
+    var where = state.area === 'all' ? 'anywhere in the area' : nameOf('area', state.area);
+    return 'Showing ' + what + ' in ' + where + '.';
+  }
+  function refresh() {
+    paint();
+    apply();
+    var line = summary();
+    whoText.textContent = line;
+    who.hidden = line === '';
+  }
+  function choose(group, value) {
+    state[group] = value;
+    write(state);
+    refresh();
   }
 
   box.addEventListener('input', apply);
+
   var buttons = document.querySelectorAll('.chipbtn');
   for (var i = 0; i < buttons.length; i += 1) {
     buttons[i].addEventListener('click', function () {
-      var group = this.getAttribute('data-group');
-      state[group] = this.getAttribute('data-value');
-      var same = document.querySelectorAll('.chipbtn[data-group="' + group + '"]');
-      for (var j = 0; j < same.length; j += 1) {
-        same[j].classList.toggle('on', same[j] === this);
-      }
-      apply();
+      choose(this.getAttribute('data-group'), this.getAttribute('data-value'));
     });
   }
 
-  var hash = (location.hash || '').replace('#', '');
-  if (hash.indexOf('area=') === 0) {
-    var wanted = document.querySelector('.chipbtn[data-group="area"][data-value="' + hash.slice(5) + '"]');
-    if (wanted) { wanted.click(); }
+  go.addEventListener('click', function () {
+    write(state);
+    setup.hidden = true;
+    refresh();
+  });
+  skip.addEventListener('click', function () {
+    state = { field: 'all', area: 'all' };
+    write(state);
+    setup.hidden = true;
+    refresh();
+  });
+  change.addEventListener('click', function () {
+    setup.hidden = false;
+    setup.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  var saved = read();
+  if (saved && (saved.field || saved.area)) {
+    state = { field: saved.field || 'all', area: saved.area || 'all' };
+    setup.hidden = true;
   }
-  apply();
+  refresh();
 })();
 </script>
 </body></html>
