@@ -62,7 +62,8 @@
         "label": "Elsewhere",
         "match": []
       }
-    ]
+    ],
+    "timezone": "Africa/Cairo"
   },
   "allow_remote": true,
   "max_years_experience": 3,

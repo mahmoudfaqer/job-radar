@@ -9,6 +9,7 @@ back a plain dict.
 import copy
 import json
 import os
+from datetime import datetime
 
 DEFAULTS = {
     # The one block to edit to widen the sweep. Everything the page says about
@@ -183,6 +184,19 @@ def _apply_region(config):
     fields = region_fields(config)
     for block in config.get("sources", {}).values():
         block["region"] = dict(fields)
+
+
+def local_now(config):
+    """Now, in the region's timezone, so the page says when it was rebuilt.
+
+    The scheduled build runs on a UTC machine; the page is read in Cairo.
+    """
+    name = (config.get("region") or {}).get("timezone") or "Africa/Cairo"
+    try:
+        from zoneinfo import ZoneInfo
+        return datetime.now(ZoneInfo(name))
+    except Exception:
+        return datetime.now()
 
 
 def region_fields(config):

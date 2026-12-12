@@ -70,7 +70,7 @@ def main(argv=None):
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     conn = store.connect(args.db)
     run_id = store.start_run(conn)
-    started = datetime.now()
+    started = config_module.local_now(cfg)
 
     results = []
     if not args.no_fetch:
