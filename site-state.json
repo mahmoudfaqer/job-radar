@@ -1,15 +1,19 @@
 {
-  "checked_at": "2026-12-12T08:15:45",
+  "checked_at": "2026-12-12T08:20:31",
+  "last_problem": [
+    "no board answered this sweep"
+  ],
   "listings": 97,
   "published_at": "2026-12-12T08:15:45",
   "sources": {
     "indeed": "blocked",
-    "linkedin": "ok",
+    "linkedin": "blocked",
     "tanqeeb": "blocked",
     "wuzzuf": "blocked"
   },
   "warnings": [
     "wuzzuf reported blocked (wuzzuf.net answered 403 with a block or bot-check page)",
+    "partial sweep from linkedin reported blocked (www.linkedin.com answered 429 with a block or bot-check page)",
     "tanqeeb reported blocked (egypt.tanqeeb.com answered 403 with a block or bot-check page)",
     "indeed reported blocked (eg.indeed.com answered 403 with a block or bot-check page (Indeed blocks scripted requests))"
   ]
