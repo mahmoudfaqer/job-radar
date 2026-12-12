@@ -64,7 +64,7 @@
       }
     ],
     "timezone": "Africa/Cairo",
-    "public_lede": "Openings across Suez and Ain Sokhna, swept from the job boards every morning. Pick your field and your area to see the ones that fit you."
+    "public_lede": "Openings across Suez and Ain Sokhna, swept from the job boards every morning."
   },
   "allow_remote": true,
   "max_years_experience": 3,
