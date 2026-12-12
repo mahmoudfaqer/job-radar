@@ -74,7 +74,7 @@ PUBLIC_CSS = """
   background: #f2f4f7; color: var(--ink-soft); cursor: pointer;
 }
 .chipbtn.on { background: var(--ink); border-color: var(--ink); color: #fff; }
-.controls .count { margin: 11px 0 0; font-size: 12px; color: var(--muted); }
+.controls .count { margin: 9px 0 0; font-size: 12px; color: var(--muted); }
 [hidden] { display: none !important; }
 /* ---- cards ---- */
 .job .chip.field { background: #eef1f6; color: var(--ink-soft); }
@@ -251,6 +251,7 @@ def render(conn, out_path, generated_at, cfg=None):
     out.append('<section class="controls">')
     out.append('<input id="q" type="search" autocomplete="off" '
                'placeholder="Search title, company or place" aria-label="Search roles">')
+    out.append('<p class="count" id="count">%d roles</p>' % len(jobs))
     out.append('<p class="label">Field</p><div class="chiprow">')
     out.append(_chip("field", "all", "All fields", len(jobs)))
     for field_id, label in _fields_with_jobs(jobs, field_defs):
@@ -261,7 +262,6 @@ def render(conn, out_path, generated_at, cfg=None):
     for area_id, label in _areas_with_jobs(jobs, region):
         out.append(_chip("area", area_id, label, _count(jobs, "area", area_id)))
     out.append("</div>")
-    out.append('<p class="count" id="count">%d roles</p>' % len(jobs))
     out.append("</section>")
 
     out.append('<p class="empty-state" id="none" hidden>Nothing matches that. '

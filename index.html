@@ -267,7 +267,7 @@ footer code { background: #e7ebf2; padding: 1px 5px; border-radius: 5px; font-si
   background: #f2f4f7; color: var(--ink-soft); cursor: pointer;
 }
 .chipbtn.on { background: var(--ink); border-color: var(--ink); color: #fff; }
-.controls .count { margin: 11px 0 0; font-size: 12px; color: var(--muted); }
+.controls .count { margin: 9px 0 0; font-size: 12px; color: var(--muted); }
 [hidden] { display: none !important; }
 /* ---- cards ---- */
 .job .chip.field { background: #eef1f6; color: var(--ink-soft); }
@@ -282,7 +282,7 @@ footer code { background: #e7ebf2; padding: 1px 5px; border-radius: 5px; font-si
 <div class="stat"><b>13</b><span>fields</span></div>
 <div class="stat"><b>97</b><span>new today</span></div>
 </div>
-<p class="updated"><span class="dot"></span>Updated 12 Dec 2026, 03:04</p>
+<p class="updated"><span class="dot"></span>Updated 12 Dec 2026, 03:06</p>
 </header>
 <section class="setup" id="setup" hidden>
 <h2>What do you work in?</h2>
@@ -313,6 +313,7 @@ footer code { background: #e7ebf2; padding: 1px 5px; border-radius: 5px; font-si
 <p class="who" id="who" hidden><span id="who-text"></span><button type="button" id="who-change">Change</button></p>
 <section class="controls">
 <input id="q" type="search" autocomplete="off" placeholder="Search title, company or place" aria-label="Search roles">
+<p class="count" id="count">97 roles</p>
 <p class="label">Field</p><div class="chiprow">
 <button type="button" class="chipbtn" data-group="field" data-value="all" data-name="All fields">All fields <span class="n">97</span></button>
 <button type="button" class="chipbtn" data-group="field" data-value="it" data-name="IT &amp; software">IT &amp; software <span class="n">2</span></button>
@@ -335,7 +336,6 @@ footer code { background: #e7ebf2; padding: 1px 5px; border-radius: 5px; font-si
 <button type="button" class="chipbtn" data-group="area" data-value="suez" data-name="Suez">Suez <span class="n">48</span></button>
 <button type="button" class="chipbtn" data-group="area" data-value="elsewhere" data-name="Elsewhere">Elsewhere <span class="n">17</span></button>
 </div>
-<p class="count" id="count">97 roles</p>
 </section>
 <p class="empty-state" id="none" hidden>Nothing matches that. Try a shorter word, or pick another field.</p>
 <h2 class="section"><span>Roles</span><em>newest first</em></h2>
