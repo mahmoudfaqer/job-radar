@@ -1,0 +1,4 @@
+date,kind,label,amount_egp,notes
+2026-01-01,income,Monthly income (demo),20000,Demo row
+2026-01-03,expense,Rent (demo),5000,Demo row
+2026-01-07,expense,Transport (demo),800,Demo row

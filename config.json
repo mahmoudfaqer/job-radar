@@ -1,0 +1,166 @@
+{
+  "_readme": "Everything the radar decides is here. Edit this file, run again, no code changes. See README.md for what each block does.",
+  "locations": [
+    "suez",
+    "suways",
+    "sokhna",
+    "sukhna",
+    "zaafarana",
+    "el sokhna",
+    "السويس",
+    "السخنة",
+    "الزعفرانة"
+  ],
+  "allow_remote": true,
+  "max_years_experience": 3,
+  "not_a_fit_titles": [
+    "manager",
+    "director",
+    "head of",
+    "vp ",
+    "vice president",
+    "chief",
+    "president",
+    "team lead",
+    "supervisor",
+    "principal",
+    "sr.",
+    "sr "
+  ],
+  "tiers": [
+    {
+      "id": "it",
+      "label": "IT & support",
+      "score": 100,
+      "keywords": [
+        "it support",
+        "it specialist",
+        "it officer",
+        "it engineer",
+        "it administrator",
+        "it technician",
+        "information technology",
+        "helpdesk",
+        "help desk",
+        "service desk",
+        "technical support",
+        "desktop support",
+        "network administrator",
+        "network engineer",
+        "system administrator",
+        "sysadmin",
+        "systems administrator",
+        "infrastructure",
+        "cyber",
+        "security operations",
+        "application support",
+        "erp",
+        "odoo"
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Data entry & analysis",
+      "score": 80,
+      "keywords": [
+        "data entry",
+        "data analyst",
+        "data analysis",
+        "data analytics",
+        "data quality",
+        "data collection",
+        "data specialist",
+        "bi developer",
+        "business intelligence",
+        "power bi",
+        "sql",
+        "database",
+        "excel",
+        "reporting analyst",
+        "analyst",
+        "statistician",
+        "research assistant"
+      ]
+    },
+    {
+      "id": "adjacent",
+      "label": "Admin & logistics",
+      "score": 50,
+      "keywords": [
+        "admin",
+        "administrative",
+        "office",
+        "secretary",
+        "receptionist",
+        "document",
+        "documentation",
+        "document controller",
+        "archivist",
+        "logistics",
+        "supply chain",
+        "warehouse",
+        "procurement",
+        "purchasing",
+        "translation",
+        "translator",
+        "interpreter",
+        "coordinator",
+        "back office",
+        "operations officer",
+        "customer service",
+        "call center",
+        "teller",
+        "clerk"
+      ]
+    }
+  ],
+  "sources": {
+    "wuzzuf": {
+      "enabled": true,
+      "url_template": "https://wuzzuf.net/a/Jobs-in-Suez?start=1&page={page}",
+      "max_pages": 3
+    },
+    "linkedin": {
+      "enabled": true,
+      "url_template": "https://www.linkedin.com/jobs-guest/jobs/api/seeMoreJobPostings/search?keywords={keywords}&location={location}&start={start}&f_TPR=r2592000",
+      "locations": [
+        "Suez, Egypt"
+      ],
+      "keywords": [
+        ""
+      ],
+      "delay_seconds": 12,
+      "max_pages": 3
+    },
+    "tanqeeb": {
+      "enabled": true,
+      "url_template": "https://egypt.tanqeeb.com/ar/jobs/search?keywords={keywords}",
+      "keywords": [
+        "IT",
+        "data entry",
+        "data analyst",
+        "admin",
+        "logistics",
+        "السويس"
+      ]
+    },
+    "indeed": {
+      "enabled": true,
+      "url_template": "https://eg.indeed.com/jobs?q={keywords}&l=Suez%2C+Egypt",
+      "keywords": [
+        "IT support"
+      ]
+    }
+  },
+  "http": {
+    "delay_seconds": 4.0,
+    "jitter_seconds": 2.0,
+    "timeout_seconds": 30,
+    "max_retries": 1,
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
+  },
+  "dashboard": {
+    "income_goal_egp": 20000,
+    "note": "His own stated expectation for a full-time role; the money bar measures net against it."
+  }
+}
