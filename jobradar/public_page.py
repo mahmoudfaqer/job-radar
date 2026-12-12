@@ -216,7 +216,8 @@ def render(conn, out_path, generated_at, cfg=None):
     out.append("<header>")
     out.append('<p class="eyebrow">%s</p>' % escape(region.get("eyebrow") or ""))
     out.append("<h1>%s</h1>" % escape(title))
-    out.append('<p class="lede">%s</p>' % escape(region.get("lede") or ""))
+    out.append('<p class="lede">%s</p>'
+               % escape(region.get("public_lede") or region.get("lede") or ""))
     out.append('<div class="stats">')
     out.append('<div class="stat"><b>%d</b><span>open roles</span></div>' % len(jobs))
     out.append('<div class="stat"><b>%d</b><span>fields</span></div>' % area_count)

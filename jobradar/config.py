@@ -21,6 +21,10 @@ DEFAULTS = {
         "eyebrow": "Suez governorate \u00b7 Ain Sokhna \u00b7 remote",
         "lede": ("Openings near you, swept from the job boards and ranked by how "
                  "well they fit. New roles are marked."),
+        # The published page ranks neutrally, so it says so in its own words.
+        "public_lede": ("Openings across Suez and Ain Sokhna, swept from the job boards "
+                        "every morning. Pick your field and your area to see the ones that "
+                        "fit you."),
         # What the boards are asked for: the Wuzzuf listing path, the LinkedIn
         # and Indeed location string, the Arabic keyword for Tanqeeb.
         "slug": "Suez",

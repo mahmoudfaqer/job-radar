@@ -214,6 +214,7 @@ class PublicPageTest(unittest.TestCase):
         self.assertNotIn("IT &amp; support", html)
         self.assertNotIn('class="why', html)
         self.assertNotIn("Best fits", html)
+        self.assertNotIn("ranked by how well they fit", html)
 
     def test_public_page_never_links_the_dashboard(self):
         html = self.build(dashboard_link=False)
