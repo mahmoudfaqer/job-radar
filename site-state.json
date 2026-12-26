@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-26T04:58:03",
+  "checked_at": "2026-12-26T16:55:49",
   "last_problem": [
     "no board answered this sweep"
   ],
@@ -13,7 +13,7 @@
   },
   "warnings": [
     "wuzzuf reported blocked (wuzzuf.net answered 403 with a block or bot-check page)",
-    "board that answered on the last run is blocked now: linkedin reported blocked (www.linkedin.com answered 429 with a block or bot-check page)",
+    "linkedin reported blocked (www.linkedin.com answered 429 with a block or bot-check page)",
     "tanqeeb reported blocked (egypt.tanqeeb.com answered 403 with a block or bot-check page)",
     "indeed reported blocked (eg.indeed.com answered 403 with a block or bot-check page (Indeed blocks scripted requests))"
   ]
